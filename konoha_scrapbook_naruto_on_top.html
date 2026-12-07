@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KONOHA SCRAPBOOK — NARUTO ON TOP</title>
+
+  <!-- Google Fonts: Comic Display, Crisp UI, Handwritten Notes, Mono Timestamps -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@500;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            comic: ['"Bangers"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Patrick Hand"', 'cursive'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF3E3',
+            card: '#FFFDF8',
+            ink: '#181818',
+            pencil: '#5A534A',
+            naruto: '#FF6B1A',
+            ramen: '#FFB703',
+            leaf: '#2B8A4E',
+            sky: '#2196F3',
+            hanko: '#D62828',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #181818;
+      overflow-x: hidden;
+      /* Warm sunlit desk / manga cutting-mat backdrop outside the mobile shell on desktop */
+      background-color: #E7DAC2;
+      background-image:
+        radial-gradient(rgba(24, 24, 24, 0.08) 1.5px, transparent 1.5px),
+        linear-gradient(to right, rgba(24, 24, 24, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 24, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px, 40px 40px, 40px 40px;
+    }
+
+    /* Strictly Mobile-Only Centered App Shell */
+    .manga-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background-color: #FAF3E3;
+      /* Subtle manga halftone screen-tone dot texture */
+      background-image: radial-gradient(rgba(24, 24, 24, 0.065) 1px, transparent 1px);
+      background-size: 10px 10px;
+      position: relative;
+      border-left: 2.5px solid #181818;
+      border-right: 2.5px solid #181818;
+      box-shadow: 0 0 40px rgba(24, 24, 24, 0.18);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (max-width: 440px) {
+      .manga-shell {
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Tactile Manga Borders & Chunky Offset Shadows */
+    .ink-box {
+      border: 2.5px solid #181818;
+      box-shadow: 4px 4px 0px #181818;
+    }
+    .ink-box-sm {
+      border: 2px solid #181818;
+      box-shadow: 3px 3px 0px #181818;
+    }
+    .ink-btn {
+      border: 2.5px solid #181818;
+      box-shadow: 3px 3px 0px #181818;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .ink-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #181818;
+    }
+    .ink-card-tap {
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .ink-card-tap:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #181818;
+    }
+
+    /* Masking Tape Strip */
+    .tape-strip {
+      background: rgba(255, 232, 163, 0.85);
+      border: 1.5px solid rgba(24, 24, 24, 0.35);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+    .tape-red {
+      background: rgba(214, 40, 40, 0.82);
+      border: 1.5px solid rgba(24, 24, 24, 0.45);
+    }
+
+    /* Japanese Hanko Red Ink Stamp */
+    .hanko-stamp {
+      border: 2.5px solid #D62828;
+      color: #D62828;
+      background: rgba(255, 253, 248, 0.92);
+      transform: rotate(-10deg);
+      box-shadow: inset 0 0 0 1.5px rgba(214, 40, 40, 0.25);
+    }
+    @keyframes hankoSlam {
+      0% { transform: scale(2.2) rotate(-22deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .hanko-slam {
+      animation: hankoSlam 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Comic Speech Bubble */
+    .speech-bubble {
+      position: relative;
+      background: #FFFDF8;
+      border: 2px solid #181818;
+      border-radius: 14px;
+      box-shadow: 2px 2px 0px #181818;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      left: 18px;
+      width: 14px;
+      height: 14px;
+      background: #FFFDF8;
+      border-right: 2px solid #181818;
+      border-bottom: 2px solid #181818;
+      transform: rotate(45deg);
+    }
+
+    /* Spoiler Redacted Comic Tape */
+    .spoiler-tape {
+      position: relative;
+      background: repeating-linear-gradient(
+        -45deg,
+        #181818,
+        #181818 8px,
+        #2e2e2e 8px,
+        #2e2e2e 16px
+      );
+      color: #FFB703;
+      border-radius: 6px;
+      user-select: none;
+    }
+    .spoiler-blur-img {
+      filter: blur(10px) grayscale(0.4);
+      transform: scale(1.08);
+    }
+
+    /* 15s Scene Reel Ken Burns & Manga Speedlines */
+    @keyframes kenBurns {
+      0% { transform: scale(1.0) translate(0%, 0%); }
+      50% { transform: scale(1.16) translate(-3%, -2%); }
+      100% { transform: scale(1.24) translate(2%, -3%); }
+    }
+    .reel-ken-burns {
+      animation: kenBurns 15s linear forwards;
+    }
+    .manga-speedlines {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.14) 0deg 2deg,
+        transparent 2deg 8deg
+      );
+      pointer-events: none;
+    }
+
+    /* Retro Cassette Spinning Reels */
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .reel-spinning {
+      animation: spinReel 2.2s linear infinite;
+    }
+
+    /* Bottom Sheet Slide-Up */
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-up {
+      animation: sheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Comic Burst Stickers */
+    @keyframes stickerFly {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot)); opacity: 0; }
+    }
+    .burst-sticker {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      animation: stickerFly 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="selection:bg-ramen/50 selection:text-ink">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-1.5rem)] max-w-[400px] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE-ONLY MANGA SCRAPBOOK APP SHELL (max-width: 430px)              -->
+  <!-- ===================================================================== -->
+  <div class="manga-shell flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- STICKY TOP HEADER                                                   -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur-md border-b-[2.5px] border-ink px-3 py-2 flex items-center justify-between gap-2">
+      <!-- Official Naruto Logo (naruto_PNG62.png) -->
+      <div class="flex items-center gap-2 min-w-0">
+        <img
+          src="naruto_PNG62.png"
+          alt="NARUTO"
+          class="h-9 w-auto object-contain drop-shadow-[2px_2px_0px_#181818]"
+          onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+        />
+        <span id="header-logo-fallback" class="hidden font-comic text-2xl tracking-wide text-naruto drop-shadow-[2px_2px_0px_#181818]">NARUTO</span>
+        <span class="px-1.5 py-0.5 bg-ramen border-2 border-ink rounded font-mono text-[9px] font-bold text-ink -rotate-2 shrink-0">
+          SCRAPBOOK
+        </span>
+      </div>
+
+      <!-- Right Header Controls: Spoiler-Safe Pill & Quick Stats -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="spoiler-toggle-btn"
+          type="button"
+          class="h-9 px-2.5 rounded-xl ink-btn font-mono text-[10px] font-bold flex items-center gap-1"
+          title="Toggle Spoiler-Safe Mode"
+        >
+          <span id="spoiler-icon">🙈</span>
+          <span id="spoiler-text">SAFE</span>
+        </button>
+
+        <button
+          id="header-stats-btn"
+          type="button"
+          class="h-9 px-2.5 rounded-xl bg-card ink-btn font-mono text-[10px] font-bold text-ink flex items-center gap-1"
+          title="Open Shinobi Passport"
+        >
+          <span class="text-naruto">🍥</span>
+          <span id="header-watched-count">0/720</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN SCROLLABLE CONTENT                                             -->
+    <!-- =================================================================== -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- ================================================================= -->
+      <!-- VIEW 1 & 2: EPISODES (OG NARUTO / SHIPPUDEN)                      -->
+      <!-- ================================================================= -->
+      <section id="view-episodes" class="flex flex-col">
+
+        <!-- Manga Collector Hero Panel -->
+        <div class="px-3.5 pt-4 pb-2">
+          <!-- OG Naruto Hero (naruto_PNG51.jpg) -->
+          <div id="hero-og" class="relative bg-card ink-box rounded-2xl p-3 overflow-visible">
+            <!-- Red Masking Tape Strips -->
+            <div class="tape-red absolute -top-2.5 left-5 w-14 h-4 -rotate-6 z-20"></div>
+            <div class="tape-strip absolute -top-2 right-6 w-12 h-4 rotate-12 z-20"></div>
+
+            <div class="flex items-center gap-3">
+              <!-- Tilted Glossy Collector Polaroid Panel -->
+              <div class="relative w-28 h-32 shrink-0 bg-ink p-1.5 rounded-lg border-2 border-ink shadow-[3px_3px_0px_#FF6B1A] -rotate-2 overflow-hidden">
+                <img
+                  src="naruto_PNG51.jpg"
+                  alt="Team 7 & Iruka"
+                  class="w-full h-full object-cover object-top rounded-sm"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full bg-naruto/20 flex flex-col items-center justify-center text-center p-1">
+                  <span class="text-2xl">🍥</span>
+                  <span class="font-comic text-xs text-ramen tracking-wider">TEAM 7</span>
+                </div>
+                <div class="absolute bottom-1 inset-x-1 bg-card/95 border border-ink text-[8px] font-mono font-bold text-center text-ink py-0.5 rounded-sm">
+                  PART I • OG
+                </div>
+              </div>
+
+              <!-- Hero Copy -->
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 bg-naruto text-card border-2 border-ink rounded-md font-mono text-[10px] font-bold">
+                  <span>PART I</span>
+                  <span>•</span>
+                  <span>220 EPS</span>
+                </div>
+                <h1 class="font-comic text-2xl leading-none tracking-wide text-ink">
+                  THE BEGINNING!
+                </h1>
+                <p class="font-hand text-sm text-pencil leading-snug">
+                  Rate every episode, collect quotes &amp; relive the golden era of Konoha.
+                </p>
+                <div class="flex items-center gap-2 pt-0.5">
+                  <span id="og-hero-progress" class="px-2 py-0.5 bg-ramen/40 border border-ink rounded font-mono text-[10px] font-bold">0/220 Watched</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shippuden Hero (naruto_PNG55.jpg) -->
+          <div id="hero-sh" class="hidden relative bg-card ink-box rounded-2xl p-3 overflow-visible">
+            <div class="tape-strip absolute -top-2.5 left-6 w-14 h-4 rotate-3 z-20"></div>
+            <div class="tape-red absolute -top-2 right-5 w-14 h-4 -rotate-6 z-20"></div>
+
+            <div class="flex items-center gap-3">
+              <!-- Tilted Black-Panel Collector Card -->
+              <div class="relative w-28 h-32 shrink-0 bg-ink p-1.5 rounded-lg border-2 border-ink shadow-[3px_3px_0px_#D62828] rotate-2 overflow-hidden">
+                <img
+                  src="naruto_PNG55.jpg"
+                  alt="Naruto Hokage Palm"
+                  class="w-full h-full object-cover object-top rounded-sm"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full bg-hanko/20 flex flex-col items-center justify-center text-center p-1">
+                  <span class="text-2xl">⚡</span>
+                  <span class="font-comic text-xs text-ramen tracking-wider">HOKAGE</span>
+                </div>
+                <div class="absolute bottom-1 inset-x-1 bg-hanko border border-ink text-[8px] font-mono font-bold text-center text-card py-0.5 rounded-sm">
+                  NARUTO ON TOP!
+                </div>
+              </div>
+
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="inline-flex items-center gap-1 px-2 py-0.5 bg-hanko text-card border-2 border-ink rounded-md font-mono text-[10px] font-bold">
+                  <span>PART II</span>
+                  <span>•</span>
+                  <span>500 EPS</span>
+                </div>
+                <h1 class="font-comic text-2xl leading-none tracking-wide text-ink">
+                  SHIPPUDEN ERA!
+                </h1>
+                <p class="font-hand text-sm text-pencil leading-snug">
+                  Akatsuki, Pain's Assault, the 4th War &amp; the Final Valley.
+                </p>
+                <div class="flex items-center gap-2 pt-0.5">
+                  <span id="sh-hero-progress" class="px-2 py-0.5 bg-ramen/40 border border-ink rounded font-mono text-[10px] font-bold">0/500 Watched</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar + Filter Pills -->
+        <div class="px-3.5 pt-2 pb-1 space-y-2">
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base">🔍</span>
+            <input
+              id="ep-search-input"
+              type="search"
+              placeholder="Search ep #, title, or quote..."
+              class="w-full h-11 bg-card border-2 border-ink rounded-xl pl-10 pr-3 text-sm font-semibold text-ink placeholder-pencil/70 shadow-[2px_2px_0px_#181818] outline-none focus:bg-white"
+            />
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button data-ep-filter="all" class="ep-filter-pill h-9 rounded-xl font-mono text-[11px] font-bold ink-btn">ALL</button>
+            <button data-ep-filter="canon" class="ep-filter-pill h-9 rounded-xl font-mono text-[11px] font-bold ink-btn">CANON</button>
+            <button data-ep-filter="mixed" class="ep-filter-pill h-9 rounded-xl font-mono text-[11px] font-bold ink-btn">MIXED</button>
+            <button data-ep-filter="filler" class="ep-filter-pill h-9 rounded-xl font-mono text-[11px] font-bold ink-btn">FILLER</button>
+          </div>
+        </div>
+
+        <!-- Swipeable Story Arcs Strip -->
+        <div class="px-3.5 pt-2.5 pb-1 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-comic text-base tracking-wider text-ink">📖 STORY ARCS</span>
+            <button id="clear-arc-btn" type="button" class="hidden font-mono text-[11px] font-bold text-hanko underline">Show All Arcs</button>
+          </div>
+
+          <div id="arc-pills-row" class="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1.5"></div>
+
+          <!-- Arc Info Scrapbook Card -->
+          <div id="arc-scrapbook-card" class="hidden relative bg-card ink-box rounded-2xl p-3.5 space-y-2.5">
+            <div class="tape-strip absolute -top-2 right-5 w-12 h-3.5 rotate-6"></div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="arc-card-range" class="px-1.5 py-0.5 bg-naruto text-card border border-ink rounded font-mono text-[10px] font-bold">EPS 1–19</span>
+                  <span id="arc-card-canon" class="px-1.5 py-0.5 bg-leaf text-card border border-ink rounded font-mono text-[10px] font-bold">100% CANON</span>
+                </div>
+                <h2 id="arc-card-name" class="font-comic text-xl tracking-wide text-ink mt-1">Land of Waves</h2>
+              </div>
+              <div class="text-right shrink-0 bg-ramen/30 border-2 border-ink rounded-xl px-2.5 py-1">
+                <div class="font-mono text-[9px] font-bold text-pencil">AVG</div>
+                <div id="arc-card-avg" class="font-comic text-lg text-ink leading-none">—</div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-[10px] font-bold text-pencil mb-1">
+                <span>ARC WATCHED</span>
+                <span id="arc-card-prog-txt">0 / 19</span>
+              </div>
+              <div class="w-full h-3 bg-paper border-2 border-ink rounded-full overflow-hidden">
+                <div id="arc-card-prog-bar" class="h-full bg-leaf transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination Header -->
+        <div class="px-3.5 pt-2 pb-1.5 flex items-center justify-between font-mono text-[11px] font-bold text-pencil">
+          <span id="ep-count-label">Showing 1–20</span>
+          <span id="ep-page-label">PAGE 1 / 11</span>
+        </div>
+
+        <!-- Episode Cards List (20 per page) -->
+        <div id="episode-cards-list" class="px-3.5 space-y-3.5"></div>
+
+        <!-- Chunk Pagination Controls -->
+        <div id="pagination-bar" class="px-3.5 pt-5 pb-4 flex items-center justify-between gap-2">
+          <button id="prev-page-btn" type="button" class="flex-1 h-11 rounded-xl bg-card ink-btn font-mono text-xs font-bold text-ink disabled:opacity-40">
+            ← PREV 20
+          </button>
+          <span id="page-indicator-pill" class="px-3 py-2 bg-ramen border-2 border-ink rounded-xl font-mono text-xs font-bold text-ink">
+            1 / 11
+          </span>
+          <button id="next-page-btn" type="button" class="flex-1 h-11 rounded-xl bg-naruto ink-btn font-mono text-xs font-bold text-card disabled:opacity-40">
+            NEXT 20 →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 3: 26-TRACK RETRO CASSETTE NARUTO OST PLAYER                 -->
+      <!-- ================================================================= -->
+      <section id="view-ost" class="hidden flex-col px-3.5 pt-4 pb-6 space-y-4">
+        <!-- Tactile 2000s Cassette / Walkman Deck -->
+        <div class="relative bg-naruto ink-box rounded-3xl p-4 space-y-3.5">
+          <!-- Decorative Screws -->
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 bg-card border-2 border-ink rounded-md font-mono text-[10px] font-bold text-ink">
+              KONOHA WALKMAN • 26 TRACKS
+            </span>
+            <a
+              id="ost-yt-link"
+              href="https://www.youtube.com/results?search_query=Naruto+OST+Fallen+Leaves"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="h-8 px-2.5 bg-hanko text-card border-2 border-ink rounded-lg font-mono text-[10px] font-bold flex items-center gap-1 shadow-[2px_2px_0px_#181818]"
+            >
+              ▶ YOUTUBE
+            </a>
+          </div>
+
+          <!-- Cassette Label Window -->
+          <div class="bg-card border-[2.5px] border-ink rounded-2xl p-3 space-y-2.5 shadow-inner">
+            <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-ink/25 pb-2">
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] font-bold text-hanko" id="ost-now-ts">SIDE A • 0:00</div>
+                <h2 id="ost-now-title" class="font-comic text-2xl tracking-wide text-ink truncate leading-tight">Fallen Leaves</h2>
+              </div>
+              <span id="ost-mood-badge" class="px-2 py-0.5 bg-ramen border border-ink rounded font-mono text-[9px] font-bold text-ink shrink-0">FLUTE / KOTO</span>
+            </div>
+
+            <!-- Spinning Cassette Reels -->
+            <div class="bg-ink rounded-xl px-4 py-2.5 flex items-center justify-between gap-3">
+              <div id="reel-left" class="w-10 h-10 rounded-full bg-card border-2 border-ramen flex items-center justify-center">
+                <div class="w-4 h-4 rounded-full border-2 border-ink border-dashed"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full h-2.5 bg-paper/20 rounded-full overflow-hidden border border-paper/40">
+                  <div id="ost-progress-bar" class="h-full bg-ramen transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <span class="font-mono text-[9px] text-paper/80 tracking-widest">C-60 HI-FI CHAKRA TAPE</span>
+              </div>
+              <div id="reel-right" class="w-10 h-10 rounded-full bg-card border-2 border-ramen flex items-center justify-center">
+                <div class="w-4 h-4 rounded-full border-2 border-ink border-dashed"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chunky Physical Transport Buttons -->
+          <div class="grid grid-cols-5 gap-2">
+            <button id="ost-shuffle-btn" type="button" class="h-12 rounded-xl bg-card ink-btn text-base flex items-center justify-center" title="Shuffle">🔀</button>
+            <button id="ost-prev-btn" type="button" class="h-12 rounded-xl bg-card ink-btn text-lg flex items-center justify-center" title="Previous">⏮</button>
+            <button id="ost-play-btn" type="button" class="h-12 rounded-xl bg-ramen ink-btn text-xl font-bold text-ink flex items-center justify-center" title="Play / Pause">▶</button>
+            <button id="ost-next-btn" type="button" class="h-12 rounded-xl bg-card ink-btn text-lg flex items-center justify-center" title="Next">⏭</button>
+            <button id="ost-loop-btn" type="button" class="h-12 rounded-xl bg-card ink-btn text-base flex items-center justify-center" title="Loop">🔁</button>
+          </div>
+
+          <!-- Volume Slider -->
+          <div class="bg-card/90 border-2 border-ink rounded-xl px-3 py-1.5 flex items-center gap-2.5">
+            <span class="text-sm">🔊</span>
+            <input id="ost-volume-slider" type="range" min="0" max="1" step="0.05" value="0.6" class="flex-1 accent-ink h-2 cursor-pointer" />
+            <span class="font-mono text-[10px] font-bold text-ink">VOL</span>
+          </div>
+        </div>
+
+        <!-- All 26 Tracks Cassette Liner Notes -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-comic text-xl tracking-wide text-ink">🎵 FULL 26-TRACK TAPE</h3>
+            <span class="font-hand text-sm text-pencil">Tap to play synth or YT</span>
+          </div>
+          <div id="ost-playlist" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW 4: SHINOBI PASSPORT / HALL OF FAME ("NARUTO ON TOP")         -->
+      <!-- ================================================================= -->
+      <section id="view-passport" class="hidden flex-col px-3.5 pt-4 pb-6 space-y-4">
+
+        <!-- Collector Shinobi ID Card (naruto_PNG55.jpg) -->
+        <div class="relative bg-card ink-box rounded-3xl p-4 space-y-3.5 overflow-visible">
+          <div class="tape-red absolute -top-2.5 left-6 w-16 h-4 -rotate-3"></div>
+          <div class="tape-strip absolute -top-2 right-6 w-14 h-4 rotate-6"></div>
+
+          <div class="flex items-center justify-between border-b-2 border-ink pb-2">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-hanko tracking-widest">HIDDEN LEAF VILLAGE</span>
+              <h2 class="font-comic text-2xl tracking-wide text-ink leading-none">SHINOBI PASSPORT</h2>
+            </div>
+            <div class="hanko-stamp px-2 py-0.5 rounded font-bold text-xs">木ノ葉</div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <!-- Photo Frame -->
+            <div class="relative w-24 h-28 shrink-0 bg-ink p-1 rounded-xl border-2 border-ink shadow-[3px_3px_0px_#FF6B1A] -rotate-2 overflow-hidden">
+              <img
+                src="naruto_PNG55.jpg"
+                alt="Shinobi ID"
+                class="w-full h-full object-cover object-top rounded-lg"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden w-full h-full bg-naruto/20 flex items-center justify-center text-3xl">🍥</div>
+            </div>
+
+            <!-- Editable Name & Live Rank -->
+            <div class="flex-1 min-w-0 space-y-2">
+              <div>
+                <label class="block font-mono text-[9px] font-bold text-pencil uppercase">NINJA NAME</label>
+                <input
+                  id="passport-name-input"
+                  type="text"
+                  maxlength="22"
+                  value="Konoha Newbie"
+                  class="w-full bg-paper border-2 border-ink rounded-lg px-2.5 py-1.5 font-hand text-lg font-bold text-ink outline-none focus:bg-white"
+                />
+              </div>
+              <div class="flex items-center justify-between bg-ramen/35 border-2 border-ink rounded-lg px-2.5 py-1">
+                <span class="font-mono text-[9px] font-bold text-pencil">RANK</span>
+                <span id="passport-rank-label" class="font-comic text-base tracking-wide text-ink">Academy Student</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bars for OG & Shippuden -->
+          <div class="space-y-2 pt-1">
+            <div>
+              <div class="flex justify-between font-mono text-[10px] font-bold text-ink mb-1">
+                <span>OG NARUTO</span>
+                <span id="pass-og-txt">0 / 220</span>
+              </div>
+              <div class="w-full h-3 bg-paper border-2 border-ink rounded-full overflow-hidden">
+                <div id="pass-og-bar" class="h-full bg-naruto transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-[10px] font-bold text-ink mb-1">
+                <span>SHIPPUDEN</span>
+                <span id="pass-sh-txt">0 / 500</span>
+              </div>
+              <div class="w-full h-3 bg-paper border-2 border-ink rounded-full overflow-hidden">
+                <div id="pass-sh-bar" class="h-full bg-hanko transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fun Action Buttons -->
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            <button
+              id="random-banger-btn"
+              type="button"
+              class="w-full h-12 rounded-2xl bg-sky text-card ink-btn font-comic text-xl tracking-wider flex items-center justify-center gap-2"
+            >
+              <span>🎲</span>
+              <span>ROLL RANDOM CANON BANGER</span>
+            </button>
+
+            <button
+              id="naruto-on-top-btn"
+              type="button"
+              class="w-full h-12 rounded-2xl bg-naruto text-card ink-btn font-comic text-xl tracking-wider flex items-center justify-center gap-2"
+            >
+              <span>🍥</span>
+              <span>NARUTO ON TOP! BELIEVE IT!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top Rated Hall of Fame ("Your 神回 Hall of Fame") -->
+        <div class="bg-card ink-box rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-comic text-xl tracking-wide text-ink">🏆 YOUR 神回 HALL OF FAME</h3>
+            <span id="hof-avg-pill" class="px-2 py-0.5 bg-ramen border-2 border-ink rounded-lg font-mono text-[10px] font-bold">AVG —</span>
+          </div>
+          <div id="hof-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Saved Quotes Scrapbook Wall -->
+        <div class="bg-card ink-box rounded-2xl p-4 space-y-3">
+          <h3 class="font-comic text-xl tracking-wide text-ink">💬 YOUR QUOTE SCRAPBOOK WALL</h3>
+          <div id="quote-wall-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Export / Import / Reset -->
+        <div class="bg-card ink-box rounded-2xl p-4 space-y-2.5">
+          <h3 class="font-comic text-lg tracking-wide text-ink">💾 BACKUP &amp; DATA</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="export-btn" type="button" class="h-10 rounded-xl bg-paper ink-btn font-mono text-[11px] font-bold text-ink">↓ EXPORT</button>
+            <label class="h-10 rounded-xl bg-paper ink-btn font-mono text-[11px] font-bold text-ink flex items-center justify-center cursor-pointer">
+              ↑ IMPORT
+              <input id="import-input" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="reset-open-btn" type="button" class="h-10 rounded-xl bg-hanko text-card ink-btn font-mono text-[11px] font-bold">RESET</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FLOATING MINI CASSETTE BAR (Docked above Bottom Nav when playing)   -->
+    <!-- =================================================================== -->
+    <div
+      id="mini-cassette-bar"
+      class="hidden fixed left-1/2 -translate-x-1/2 w-[calc(100%-1.25rem)] max-w-[408px] z-30 bg-ramen ink-box rounded-2xl px-3 py-2 flex items-center justify-between gap-2"
+      style="bottom: calc(78px + env(safe-area-inset-bottom, 0px));"
+    >
+      <div id="mini-open-ost" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+        <div id="mini-reel" class="w-8 h-8 rounded-full bg-ink border-2 border-card flex items-center justify-center shrink-0">
+          <div class="w-3 h-3 rounded-full bg-ramen border border-ink"></div>
+        </div>
+        <div class="min-w-0">
+          <div id="mini-track-title" class="font-comic text-base tracking-wide text-ink truncate leading-none">Fallen Leaves</div>
+          <div id="mini-track-ts" class="font-mono text-[9px] font-bold text-ink/80">0:00 • KONOHA TAPE</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="mini-play-btn" type="button" class="w-9 h-9 rounded-xl bg-card ink-btn font-bold text-xs text-ink flex items-center justify-center">⏸</button>
+        <button id="mini-next-btn" type="button" class="w-9 h-9 rounded-xl bg-card ink-btn font-bold text-xs text-ink flex items-center justify-center">⏭</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FIXED THUMB-ZONE BOTTOM NAVIGATION BAR (4 CHUNKY MANGA TABS)        -->
+    <!-- =================================================================== -->
+    <nav
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 bg-paper border-t-[2.5px] border-ink grid grid-cols-4 gap-1.5 px-2 pt-2"
+      style="padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));"
+      aria-label="Bottom Navigation"
+    >
+      <button data-nav="og" class="nav-tab-btn h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 ink-btn">
+        <span class="text-base leading-none">🍥</span>
+        <span class="font-comic text-sm tracking-wide leading-none">OG (220)</span>
+      </button>
+      <button data-nav="shippuden" class="nav-tab-btn h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 ink-btn">
+        <span class="text-base leading-none">⚡</span>
+        <span class="font-comic text-sm tracking-wide leading-none">Shippuden</span>
+      </button>
+      <button data-nav="ost" class="nav-tab-btn h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 ink-btn">
+        <span class="text-base leading-none">📼</span>
+        <span class="font-comic text-sm tracking-wide leading-none">OST (26)</span>
+      </button>
+      <button data-nav="passport" class="nav-tab-btn h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 ink-btn">
+        <span class="text-base leading-none">🪪</span>
+        <span class="font-comic text-sm tracking-wide leading-none">Passport</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-UP EPISODE DETAIL BOTTOM SHEET                                  -->
+  <!-- ===================================================================== -->
+  <div id="ep-sheet-backdrop" class="fixed inset-0 z-50 hidden items-end justify-center bg-ink/60 backdrop-blur-[2px]">
+    <div class="sheet-up w-full max-w-[430px] max-h-[92dvh] bg-paper border-t-[3px] border-x-[2.5px] border-ink rounded-t-3xl flex flex-col overflow-hidden">
+      <!-- Top Handle & Header -->
+      <div class="px-4 pt-2.5 pb-2 bg-ramen border-b-[2.5px] border-ink flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <span id="sheet-series-tag" class="px-2 py-0.5 bg-ink text-ramen rounded font-mono text-[10px] font-bold">OG NARUTO</span>
+          <span id="sheet-ep-num" class="font-comic text-xl tracking-wide text-ink">EP 1</span>
+          <span id="sheet-type-tag" class="px-1.5 py-0.5 bg-leaf text-card border border-ink rounded font-mono text-[9px] font-bold">CANON</span>
+        </div>
+        <button id="sheet-close-btn" type="button" class="w-9 h-9 rounded-xl bg-card ink-btn font-bold text-sm text-ink flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 overflow-y-auto space-y-4 flex-1">
+
+        <!-- 16:9 EPISODE FRAME & 10-30s CLIP STAGE -->
+        <div class="space-y-2.5">
+          <div id="clip-stage" class="relative w-full aspect-video bg-ink border-[2.5px] border-ink rounded-2xl overflow-hidden shadow-[4px_4px_0px_#181818]">
+            <!-- Image / SVG Frame Container -->
+            <div id="stage-frame-wrap" class="w-full h-full relative overflow-hidden">
+              <div id="stage-svg-fallback" class="w-full h-full"></div>
+              <img id="stage-real-img" src="" alt="Episode Frame" class="hidden absolute inset-0 w-full h-full object-cover transition-opacity duration-300" />
+            </div>
+
+            <!-- Pinned YouTube Iframe Container (Hidden unless active) -->
+            <div id="stage-yt-embed" class="hidden absolute inset-0 bg-ink z-30"></div>
+
+            <!-- 15s Scene Reel Overlay -->
+            <div id="reel-overlay" class="hidden absolute inset-0 z-20 flex flex-col justify-between p-2.5 pointer-events-none">
+              <div class="manga-speedlines absolute inset-0"></div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="px-2 py-0.5 bg-hanko text-card border border-ink rounded font-mono text-[10px] font-bold">● 15s SCENE REEL</span>
+                <span id="reel-timer" class="px-2 py-0.5 bg-ink/85 text-ramen rounded font-mono text-[10px] font-bold">0:00 / 0:15</span>
+              </div>
+              <div class="relative z-10 space-y-1.5">
+                <div id="reel-subtitle" class="bg-ink/85 text-ramen font-sans font-bold text-xs text-center px-2.5 py-1.5 rounded-lg border border-ramen/50 shadow-lg"></div>
+                <div class="w-full h-1.5 bg-card/30 rounded-full overflow-hidden">
+                  <div id="reel-bar" class="h-full bg-ramen transition-all duration-100" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spoiler Redacted Curtain on Stage -->
+            <div id="stage-spoiler-curtain" class="hidden absolute inset-0 z-25 bg-ink/90 flex flex-col items-center justify-center p-4 text-center gap-2">
+              <span class="px-3 py-1 bg-ramen text-ink font-comic text-lg tracking-wider -rotate-3 border-2 border-ink">SPOILER REDACTED!</span>
+              <button id="stage-reveal-btn" type="button" class="px-3 py-1.5 bg-card ink-btn rounded-xl font-mono text-[11px] font-bold text-ink">TAP TO REVEAL FRAME</button>
+            </div>
+          </div>
+
+          <!-- Clip Stage Action Buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-play-reel" type="button" class="h-11 rounded-xl bg-naruto text-card ink-btn font-mono text-[11px] font-bold flex items-center justify-center gap-1.5">
+              <span>▶</span>
+              <span id="btn-reel-label">15s SCENE REEL</span>
+            </button>
+            <a
+              id="btn-yt-search"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="h-11 rounded-xl bg-hanko text-card ink-btn font-mono text-[11px] font-bold flex items-center justify-center gap-1.5"
+            >
+              <span>📺</span>
+              <span>WATCH CLIP (YT)</span>
+            </a>
+          </div>
+
+          <!-- Pin a 10–30s YouTube Clip Drawer Toggle -->
+          <div class="bg-card border-2 border-ink rounded-xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <button id="toggle-pin-clip-btn" type="button" class="font-mono text-[11px] font-bold text-ink flex items-center gap-1.5">
+                <span>📎</span>
+                <span id="pin-clip-toggle-label">Pin a 10–30s YouTube Clip</span>
+              </button>
+              <button id="play-pinned-clip-btn" type="button" class="hidden px-2.5 py-1 bg-leaf text-card border border-ink rounded-lg font-mono text-[10px] font-bold">
+                ▶ PLAY PINNED
+              </button>
+            </div>
+
+            <form id="pin-clip-form" class="hidden space-y-2 pt-1 border-t border-dashed border-ink/25">
+              <input
+                id="pin-yt-url"
+                type="url"
+                required
+                placeholder="Paste YouTube URL (e.g. youtube.com/watch?v=...)"
+                class="w-full h-9 bg-paper border-2 border-ink rounded-lg px-2.5 text-xs font-mono text-ink outline-none"
+              />
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-mono text-[9px] font-bold text-pencil">START (SEC)</label>
+                  <input id="pin-yt-start" type="number" min="0" value="0" class="w-full h-9 bg-paper border-2 border-ink rounded-lg px-2.5 text-xs font-mono text-ink outline-none" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[9px] font-bold text-pencil">DURATION (10–30s)</label>
+                  <input id="pin-yt-dur" type="number" min="10" max="30" value="20" class="w-full h-9 bg-paper border-2 border-ink rounded-lg px-2.5 text-xs font-mono text-ink outline-none" />
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button type="submit" class="flex-1 h-9 rounded-lg bg-leaf text-card ink-btn font-mono text-[11px] font-bold">SAVE CLIP</button>
+                <button id="remove-pinned-clip-btn" type="button" class="hidden h-9 px-3 rounded-lg bg-hanko text-card ink-btn font-mono text-[11px] font-bold">DEL</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Title, Arc & Watched Hanko Stamp Button -->
+        <div class="space-y-2.5">
+          <div>
+            <div id="sheet-arc-label" class="font-mono text-[10px] font-bold text-naruto uppercase">Land of Waves</div>
+            <h2 id="sheet-ep-title" class="font-comic text-2xl tracking-wide text-ink leading-tight">Enter: Naruto Uzumaki!</h2>
+          </div>
+
+          <button id="sheet-watch-btn" type="button" class="w-full h-12 rounded-2xl ink-btn font-comic text-xl tracking-wider flex items-center justify-center gap-2">
+            <span id="sheet-watch-label">STAMP AS WATCHED</span>
+          </button>
+        </div>
+
+        <!-- Episode Quote Speech Bubble + Add Custom Quote -->
+        <div class="space-y-2">
+          <div class="speech-bubble p-3.5">
+            <p id="sheet-quote-text" class="font-hand text-lg text-ink leading-snug">“I'm gonna be Hokage one day! Believe it!”</p>
+            <div id="sheet-quote-speaker" class="font-mono text-[10px] font-bold text-hanko text-right mt-1">— Naruto Uzumaki</div>
+          </div>
+
+          <button id="toggle-add-quote-btn" type="button" class="font-mono text-[10px] font-bold text-pencil underline pl-1">
+            + Add your favorite quote from this episode
+          </button>
+
+          <form id="add-quote-form" class="hidden bg-card border-2 border-ink rounded-xl p-3 space-y-2">
+            <input id="custom-quote-input" type="text" required placeholder="Type the quote..." class="w-full h-9 bg-paper border-2 border-ink rounded-lg px-2.5 font-hand text-base text-ink outline-none" />
+            <div class="flex gap-2">
+              <input id="custom-speaker-input" type="text" required placeholder="Speaker (e.g. Kakashi)" class="flex-1 h-9 bg-paper border-2 border-ink rounded-lg px-2.5 font-mono text-xs text-ink outline-none" />
+              <button type="submit" class="h-9 px-3 rounded-lg bg-ramen ink-btn font-mono text-[11px] font-bold text-ink">SAVE</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Synopsis -->
+        <div class="bg-card border-2 border-ink rounded-2xl p-3.5 space-y-1">
+          <div class="font-mono text-[10px] font-bold text-pencil uppercase">EPISODE SUMMARY</div>
+          <p id="sheet-synopsis" class="text-sm text-ink/90 leading-relaxed"></p>
+        </div>
+
+        <!-- 1-10 Chunky Comic Rating Selector -->
+        <div class="bg-card border-2 border-ink rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-comic text-lg tracking-wide text-ink">SCORE THIS EPISODE</span>
+            <span id="sheet-score-rank" class="px-2 py-0.5 bg-ramen border border-ink rounded font-mono text-[10px] font-bold text-ink">TAP 1–10</span>
+          </div>
+          <div id="sheet-rating-grid" class="grid grid-cols-5 gap-2"></div>
+        </div>
+
+        <!-- Quick Sticker Reactions -->
+        <div class="space-y-2">
+          <div class="font-comic text-lg tracking-wide text-ink">STICKER REACTIONS</div>
+          <div id="sheet-stickers" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Viewer Comments -->
+        <div class="space-y-3 pt-2 border-t-2 border-dashed border-ink/25">
+          <div class="flex items-center justify-between">
+            <h3 class="font-comic text-xl tracking-wide text-ink">💬 VIEWER COMMENTS</h3>
+            <span id="sheet-comment-count" class="font-mono text-[10px] font-bold text-pencil">0</span>
+          </div>
+
+          <form id="comment-form" class="bg-card border-2 border-ink rounded-2xl p-3 space-y-2">
+            <input
+              id="comment-nick-input"
+              type="text"
+              maxlength="22"
+              placeholder="Your Ninja Nickname (optional)"
+              class="w-full h-9 bg-paper border-2 border-ink rounded-lg px-2.5 font-mono text-xs text-ink outline-none"
+            />
+            <textarea
+              id="comment-body-input"
+              rows="2"
+              required
+              placeholder="Drop your reaction or review..."
+              class="w-full bg-paper border-2 border-ink rounded-lg px-2.5 py-2 text-sm text-ink outline-none resize-none"
+            ></textarea>
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 font-mono text-xs font-bold text-ink cursor-pointer">
+                <input id="comment-spoiler-chk" type="checkbox" class="w-4 h-4 accent-hanko" />
+                <span>Hide as Spoiler</span>
+              </label>
+              <button type="submit" class="h-9 px-4 rounded-xl bg-naruto text-card ink-btn font-comic text-base tracking-wider">POST</button>
+            </div>
+          </form>
+
+          <div id="sheet-comments-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Episode Footer -->
+      <div class="px-4 py-3 bg-paper border-t-[2.5px] border-ink flex items-center justify-between gap-2" style="padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));">
+        <button id="sheet-prev-btn" type="button" class="flex-1 h-11 rounded-xl bg-card ink-btn font-mono text-xs font-bold text-ink disabled:opacity-40">← PREV EP</button>
+        <button id="sheet-next-btn" type="button" class="flex-1 h-11 rounded-xl bg-ramen ink-btn font-mono text-xs font-bold text-ink disabled:opacity-40">NEXT EP →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- RESET CONFIRMATION MODAL (No alert/confirm)                           -->
+  <!-- ===================================================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-ink/70 p-4">
+    <div class="bg-card ink-box rounded-3xl max-w-[350px] w-full p-5 space-y-4">
+      <h3 class="font-comic text-2xl tracking-wide text-hanko">RESET SCRAPBOOK?</h3>
+      <p class="text-sm text-pencil font-sans">This will erase all watched stamps, ratings, comments, custom quotes, and pinned clips.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="reset-cancel-btn" type="button" class="h-11 rounded-xl bg-paper ink-btn font-mono text-xs font-bold text-ink">CANCEL</button>
+        <button id="reset-confirm-btn" type="button" class="h-11 rounded-xl bg-hanko text-card ink-btn font-mono text-xs font-bold">YES, RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'konoha_scrapbook_v2';
+      const KITSU_CACHE_KEY = 'konoha_kitsu_frames_v1';
+      const PAGE_SIZE = 20;
+
+      // ===================================================================
+      // 1. ARCS, CANON/MIXED/FILLER RANGES, QUOTES & 26 OST TRACKS
+      // ===================================================================
+      const OG_ARCS = [
+        { id: 'og-1', name: 'Prologue & Land of Waves', start: 1, end: 19, theme: 'bridge' },
+        { id: 'og-2', name: 'Chunin Exams', start: 20, end: 67, theme: 'forest' },
+        { id: 'og-3', name: 'Konoha Crush', start: 68, end: 80, theme: 'konoha' },
+        { id: 'og-4', name: 'Search for Tsunade', start: 81, end: 100, theme: 'sunset' },
+        { id: 'og-5', name: 'Sasuke Recovery Mission', start: 101, end: 135, theme: 'valley' },
+        { id: 'og-6', name: 'Post-Retrieval Fillers', start: 136, end: 220, theme: 'konoha' }
+      ];
+
+      const SH_ARCS = [
+        { id: 'sh-1', name: 'Kazekage Rescue', start: 1, end: 32, theme: 'desert' },
+        { id: 'sh-2', name: 'Tenchi Bridge', start: 33, end: 53, theme: 'bridge' },
+        { id: 'sh-3', name: 'Akatsuki Suppression', start: 54, end: 88, theme: 'akatsuki' },
+        { id: 'sh-4', name: 'Itachi Pursuit', start: 89, end: 126, theme: 'akatsuki' },
+        { id: 'sh-5', name: "Jiraiya & Pain's Assault", start: 127, end: 175, theme: 'rain' },
+        { id: 'sh-6', name: 'Five Kage Summit', start: 176, end: 221, theme: 'sunset' },
+        { id: 'sh-7', name: '4th War: Countdown', start: 222, end: 260, theme: 'moon' },
+        { id: 'sh-8', name: '4th War: Confrontation', start: 261, end: 321, theme: 'moon' },
+        { id: 'sh-9', name: '4th War: Climax', start: 322, end: 375, theme: 'moon' },
+        { id: 'sh-10', name: 'Ten-Tails Jinchuriki', start: 376, end: 425, theme: 'akatsuki' },
+        { id: 'sh-11', name: 'Kaguya Strikes', start: 426, end: 472, theme: 'moon' },
+        { id: 'sh-12', name: 'Final Battle & Epilogue', start: 473, end: 500, theme: 'valley' }
+      ];
+
+      function expandRanges(ranges) {
+        const s = new Set();
+        ranges.forEach((r) => {
+          if (Array.isArray(r)) { for (let i = r[0]; i <= r[1]; i++) s.add(i); }
+          else s.add(r);
+        });
+        return s;
+      }
+
+      const OG_FILLER = expandRanges([26, 97, [101, 106], [136, 140], [143, 219]]);
+      const OG_MIXED = expandRanges([141, 142, 220]);
+      const SH_FILLER = expandRanges([
+        [57, 70], [91, 111], [144, 151], [170, 171], [176, 196], [223, 242],
+        [257, 260], 271, [279, 281], [284, 295], [303, 320], [347, 361],
+        [376, 377], [389, 390], [394, 413], [416, 417], [422, 423], [427, 450],
+        [464, 468], [480, 483]
+      ]);
+      const SH_MIXED = expandRanges([54, 55, 56, 71, 89, 90, 112, 222, 415, 426, [451, 457]]);
+
+      function getEpType(series, num) {
+        if (series === 'og') {
+          if (OG_FILLER.has(num)) return 'filler';
+          if (OG_MIXED.has(num)) return 'mixed';
+          return 'canon';
+        }
+        if (SH_FILLER.has(num)) return 'filler';
+        if (SH_MIXED.has(num)) return 'mixed';
+        return 'canon';
+      }
+
+      // Curated Iconic Episodes (Title, Synopsis, Real Iconic Quote)
+      const ICONIC_EPS = {
+        'og-1': { title: 'Enter: Naruto Uzumaki!', synopsis: 'Outcast prankster Naruto steals the Scroll of Seals, learns the truth about the Nine-Tails, and masters Multi Shadow Clone Jutsu to save Iruka-sensei.', quote: 'He is not the Nine-Tailed Fox. He is Naruto Uzumaki of the Hidden Leaf Village!', speaker: 'Iruka Umino' },
+        'og-5': { title: 'You Failed! Kakashi’s Final Decision', synopsis: 'Team 7 learns the true meaning of the bell test as Kakashi shares his most sacred shinobi rule.', quote: 'Those who break the rules are scum, but those who abandon their friends are worse than scum.', speaker: 'Kakashi Hatake' },
+        'og-16': { title: 'The Broken Seal', synopsis: 'Believing Sasuke has fallen against Haku, Naruto unleashes the Nine-Tailed Fox’s crimson chakra for the first time.', quote: 'I will never forgive you... I’m going to destroy you!', speaker: 'Naruto Uzumaki' },
+        'og-19': { title: 'The Demon in the Snow', synopsis: 'Following Haku’s sacrifice, Zabuza makes a legendary final stand, shaping Naruto’s ninja way forever.', quote: 'Your words cut deep, deeper than any blade.', speaker: 'Zabuza Momochi' },
+        'og-30': { title: 'The Sharingan Revived!', synopsis: 'In the Forest of Death, Sasuke confronts Orochimaru with everything he has in a blistering sakuga battle.', quote: 'You’re not hurt, are you... scaredy-cat?', speaker: 'Sasuke Uchiha' },
+        'og-48': { title: 'Gaara vs. Rock Lee', synopsis: 'Rock Lee drops his leg weights and opens the Inner Gates against Gaara in one of anime’s greatest fights.', quote: 'A dropout will beat a genius through hard work!', speaker: 'Rock Lee' },
+        'og-62': { title: "A Failure's True Power", synopsis: 'Naruto refuses to accept Neji’s philosophy of destiny in the Chunin Exams finals.', quote: 'I never go back on my word! That’s my nindo, my ninja way!', speaker: 'Naruto Uzumaki' },
+        'og-71': { title: 'Hokage Battle Royale!', synopsis: 'Orochimaru uses Edo Tensei to summon the First and Second Hokage against Hiruzen Sarutobi.', quote: 'Where the tree leaves dance, one shall find flames.', speaker: 'Hiruzen Sarutobi' },
+        'og-80': { title: 'The Third Hokage, Forever...', synopsis: 'Konoha gathers in the rain to mourn the Third Hokage as the Will of Fire passes on.', quote: 'The fire’s shadow will illuminate the village, and once again, tree leaves shall bud anew.', speaker: 'Hiruzen Sarutobi' },
+        'og-94': { title: 'Attack! Fury of the Rasengan!', synopsis: 'Naruto lands his first completed Rasengan on Kabuto to protect Tsunade.', quote: 'Until I become Hokage, I don’t care what happens, I’m not gonna die!', speaker: 'Naruto Uzumaki' },
+        'og-101': { title: "Gotta See! Gotta Know! Kakashi-Sensei's True Face!", synopsis: 'Team 7 launches an all-out comedy mission to see what is under Kakashi’s mask.', quote: 'Beneath this mask... is another mask! Pretty cool, huh?', speaker: 'Kakashi Hatake' },
+        'og-133': { title: 'A Plea From a Friend', synopsis: 'At the Final Valley, Naruto and Sasuke clash with Nine-Tails cloak and Curse Mark power.', quote: 'If you rip my arms off, I’ll kick you to death! I’m bringing you back to Konoha!', speaker: 'Naruto Uzumaki' },
+        'og-134': { title: 'The End of Tears', synopsis: 'Rasengan and Chidori collide in a blinding dome of chakra, deciding the fate of Team 7.', quote: 'It’s too late, Naruto. I’m not going back.', speaker: 'Sasuke Uchiha' },
+        'og-220': { title: 'Departure', synopsis: 'Naruto bids farewell to his friends and leaves Konoha with Jiraiya for two and a half years of training.', quote: 'Wait for me, Sasuke. I’m gonna get stronger and bring you home!', speaker: 'Naruto Uzumaki' },
+
+        'sh-1': { title: 'Homecoming', synopsis: 'Two and a half years later, an older, sharper Naruto returns to the Hidden Leaf Village.', quote: 'I’m finally back! Konoha hasn’t changed a bit!', speaker: 'Naruto Uzumaki' },
+        'sh-26': { title: 'Puppet Fight: 10 vs. 100!', synopsis: 'Sakura and Lady Chiyo push past their limits against Akatsuki master puppeteer Sasori.', quote: 'Art is eternal beauty that lasts forever!', speaker: 'Sasori' },
+        'sh-82': { title: 'Team Ten', synopsis: 'Shikamaru grieves the loss of Asuma-sensei in a masterfully directed, deeply emotional episode.', quote: 'Let it all out, Shikamaru. I’ll pick up the pieces.', speaker: 'Shikaku Nara' },
+        'sh-133': { title: 'The Tale of Jiraiya the Gallant', synopsis: 'Jiraiya faces Pain one final time, leaving behind a coded message and an unforgettable legacy.', quote: 'The true measure of a shinobi is not how he lives, but how he dies.', speaker: 'Jiraiya' },
+        'sh-138': { title: 'The End', synopsis: 'Sasuke and Itachi reach the climax of their fated battle as Susanoo awakens.', quote: 'Forgive me, Sasuke... maybe next time.', speaker: 'Itachi Uchiha' },
+        'sh-141': { title: 'Truth', synopsis: 'Tobi reveals the devastating truth about Itachi Uchiha’s sacrifice to Sasuke.', quote: 'He accepted disgrace in the place of honor, and hatred in the place of love.', speaker: 'Obito / Tobi' },
+        'sh-163': { title: 'Explode! Sage Mode', synopsis: 'With Konoha reduced to craters, Naruto makes the greatest entrance in shonen history in full Sage Mode.', quote: 'I’ll take care of this from here. Step back, everyone!', speaker: 'Naruto Uzumaki' },
+        'sh-166': { title: 'Confessions', synopsis: 'Hinata steps onto the battlefield to protect Naruto from Pain, delivering a courageous confession.', quote: 'I’m not afraid to die if it means protecting you... because I love you, Naruto!', speaker: 'Hinata Hyuga' },
+        'sh-167': { title: 'Planetary Devastation', synopsis: 'The Six-Tails rampages against Pain in a wild sakuga showcase culminating in Chibaku Tensei.', quote: 'My pain is far greater than yours!', speaker: 'Pain (Tendo)' },
+        'sh-175': { title: 'Hero of the Hidden Leaf', synopsis: 'Naruto returns to Konoha after defeating Pain and is finally cheered by the entire village.', quote: 'Thank you, Naruto... you really are the Hero of the Hidden Leaf!', speaker: 'Iruka Umino' },
+        'sh-249': { title: 'Thank You', synopsis: 'Minato and Kushina give their lives to seal the Nine-Tails into newborn Naruto.', quote: 'Naruto... don’t be a picky eater, make lots of friends, and thank you for letting us be your parents.', speaker: 'Kushina Uzumaki' },
+        'sh-322': { title: 'Madara Uchiha', synopsis: 'The real Madara Uchiha steps onto the battlefield and single-handedly dismantles an entire division.', quote: 'Do you want these clones to use Susanoo or not?', speaker: 'Madara Uchiha' },
+        'sh-329': { title: 'Two-Man Team', synopsis: 'Naruto and Kurama finally bump fists as true partners, unlocking Kurama Link Mode.', quote: 'You’re no longer the monster fox. You’re my partner, Kurama!', speaker: 'Naruto Uzumaki' },
+        'sh-345': { title: "I'm in Hell", synopsis: 'Obito’s tragic past is revealed in brutal detail as he awakens the Mangekyo Sharingan.', quote: 'I’m in hell.', speaker: 'Obito Uchiha' },
+        'sh-375': { title: 'Kakashi vs. Obito', synopsis: 'A silent, hauntingly choreographed hand-to-hand duel intercut with their childhood sparring match.', quote: 'I won’t let my comrades die. I will protect them with my life!', speaker: 'Kakashi Hatake' },
+        'sh-418': { title: 'The Blue Beast vs. Six Paths Madara', synopsis: 'Might Guy opens the Eighth Gate of Death and bends space itself against Six Paths Madara.', quote: 'I, Madara, declare you the strongest of them all!', speaker: 'Madara Uchiha' },
+        'sh-476': { title: 'The Final Battle', synopsis: 'Naruto and Sasuke return to the Final Valley for their ultimate showdown.', quote: 'I’m not gonna let you shoulder all that hatred alone, Sasuke!', speaker: 'Naruto Uzumaki' },
+        'sh-477': { title: 'Naruto and Sasuke', synopsis: 'Exhausted and out of chakra, Naruto and Sasuke trade raw punches until sunset, ending the cycle of hatred.', quote: 'You win, Naruto... I admit it, I lost.', speaker: 'Sasuke Uchiha' },
+        'sh-500': { title: 'The Message', synopsis: 'Friends from every village gather for Naruto and Hinata’s wedding.', quote: 'Congratulations on your wedding, Naruto! You truly became a splendid shinobi.', speaker: 'Iruka Umino' }
+      };
+
+      // Arc-matched Quote Pools so EVERY SINGLE ONE of the 720 episodes has a fitting quote!
+      const ARC_QUOTE_POOLS = {
+        bridge: [
+          { q: 'When a person has something important they want to protect, that’s when they can become truly strong.', s: 'Haku' },
+          { q: 'I’m not gonna run away, I never go back on my word! That’s my ninja way!', s: 'Naruto Uzumaki' },
+          { q: 'In the shinobi world, a mission is everything—but teamwork is what keeps you alive.', s: 'Kakashi Hatake' },
+          { q: 'Even in the thickest mist, a true shinobi never loses sight of his comrades.', s: 'Sasuke Uchiha' }
+        ],
+        forest: [
+          { q: 'Hard work is worthless for those that don’t believe in themselves.', s: 'Naruto Uzumaki' },
+          { q: 'The springtime of youth has only just begun! Push past your limits!', s: 'Might Guy' },
+          { q: 'What a drag... but I guess someone has to think three moves ahead.', s: 'Shikamaru Nara' },
+          { q: 'Destiny isn’t something written at birth. You carve it yourself.', s: 'Rock Lee' }
+        ],
+        konoha: [
+          { q: 'As long as the Will of Fire burns, the Hidden Leaf will never fall.', s: 'Hiruzen Sarutobi' },
+          { q: 'I’ll protect this village and everyone in it—no matter what it takes!', s: 'Naruto Uzumaki' },
+          { q: 'A true ninja endures in the shadows so the next generation can walk in the sun.', s: 'Kakashi Hatake' },
+          { q: 'One bowl of Ichiraku Ramen fixes almost anything, believe it!', s: 'Naruto Uzumaki' }
+        ],
+        sunset: [
+          { q: 'People become stronger because they have memories they can’t forget.', s: 'Tsunade' },
+          { q: 'Never give up—that’s the only real jutsu a shinobi ever needs.', s: 'Jiraiya' },
+          { q: 'A Hokage walks ahead of everyone else and bears the pain so no one else has to.', s: 'Tsunade' },
+          { q: 'Growth happens when you step beyond your limits and refuse to quit.', s: 'Itachi Uchiha' }
+        ],
+        valley: [
+          { q: 'How can I become Hokage if I can’t even save one friend?!', s: 'Naruto Uzumaki' },
+          { q: 'Bonds are what make us human, even when they hurt the most.', s: 'Sakura Haruno' },
+          { q: 'We’re not done yet! As long as I’m standing, I’ll reach out to you!', s: 'Naruto Uzumaki' },
+          { q: 'Two rivals standing on opposite shores, bound by the same sky.', s: 'Kakashi Hatake' }
+        ],
+        desert: [
+          { q: 'One day, I want to be needed by everyone in my village—not as a weapon, but as Kazekage.', s: 'Gaara' },
+          { q: 'I know how lonely it feels... that’s why I’ll never leave a friend behind!', s: 'Naruto Uzumaki' },
+          { q: 'Even in the harshest desert wind, a single seed of hope can bloom.', s: 'Sakura Haruno' },
+          { q: 'A true shinobi fights not out of hatred, but to protect what they love.', s: 'Gaara' }
+        ],
+        akatsuki: [
+          { q: 'People live their lives bound by what they accept as correct and true.', s: 'Itachi Uchiha' },
+          { q: 'Art is an explosion! True beauty vanishes in a single dazzling instant!', s: 'Deidara' },
+          { q: 'Knowledge and awareness are vague, and perhaps better called illusions.', s: 'Itachi Uchiha' },
+          { q: 'We move in the shadows of red clouds, chasing a peace the world forgot.', s: 'Nagato / Pain' }
+        ],
+        rain: [
+          { q: 'Sometimes you must hurt in order to know, fall in order to grow, lose in order to gain.', s: 'Pain' },
+          { q: 'If there is such a thing as peace, I will find it. I won’t give up!', s: 'Naruto Uzumaki' },
+          { q: 'Rejection makes a man stronger. You can’t call yourself a real ninja without a few scars.', s: 'Jiraiya' },
+          { q: 'The rain in this village never stops—like tears falling for a broken world.', s: 'Konan' }
+        ],
+        moon: [
+          { q: 'Wake up to reality! Nothing ever goes as planned in this accursed world.', s: 'Madara Uchiha' },
+          { q: 'No matter how dark the night gets, our allied shinobi spirit will light the dawn!', s: 'Naruto Uzumaki' },
+          { q: 'It’s not the face that makes someone a monster; it’s the choices they make.', s: 'Naruto Uzumaki' },
+          { q: 'Even against gods and legends, we stand together as one shinobi world!', s: 'Gaara' }
+        ]
+      };
+
+      // Exact 26 OST Tracks & Timestamps with distinct synth modes
+      const OST_TRACKS = [
+        { title: 'Fallen Leaves', ts: '0:00', mode: 'flute' },
+        { title: 'Morning', ts: '2:05', mode: 'box' },
+        { title: 'Silent Song', ts: '3:37', mode: 'flute' },
+        { title: 'Always Watching', ts: '6:08', mode: 'koto' },
+        { title: 'Daymare', ts: '8:02', mode: 'flute' },
+        { title: 'Alone', ts: '9:59', mode: 'flute' },
+        { title: 'Rain from a Cloundless Sky', ts: '11:37', mode: 'koto' },
+        { title: 'No Home', ts: '13:52', mode: 'flute' },
+        { title: 'Peaceful', ts: '16:29', mode: 'box' },
+        { title: 'Reflection', ts: '18:38', mode: 'koto' },
+        { title: 'Hinata vs Neji', ts: '21:21', mode: 'taiko' },
+        { title: 'Determination', ts: '24:29', mode: 'taiko' },
+        { title: 'Loneliness', ts: '26:22', mode: 'flute' },
+        { title: 'Little Song', ts: '28:24', mode: 'box' },
+        { title: 'Faint', ts: '29:59', mode: 'flute' },
+        { title: 'Autumn Light Chrysanthemum', ts: '32:56', mode: 'koto' },
+        { title: 'Halo', ts: '34:34', mode: 'box' },
+        { title: 'Snow', ts: '35:52', mode: 'box' },
+        { title: 'The Day', ts: '37:45', mode: 'koto' },
+        { title: 'Recollection', ts: '39:52', mode: 'flute' },
+        { title: 'White Night', ts: '41:32', mode: 'koto' },
+        { title: 'Colorful Mist', ts: '42:59', mode: 'box' },
+        { title: 'Swaying Necklace', ts: '45:10', mode: 'koto' },
+        { title: 'Oh! Studient and Teacher Affection', ts: '47:02', mode: 'box' },
+        { title: 'Comet', ts: '50:14', mode: 'taiko' },
+        { title: 'Nostalgia', ts: '52:19', mode: 'box' }
+      ];
+
+      const STICKER_REACTIONS = [
+        'Peak Fiction 🔥',
+        'Made Me Cry 😭',
+        'Goated Fight ⚔️',
+        'Animation Flex 🎨',
+        'OST Hit Diff 🎵',
+        'Filler Pain 💀'
+      ];
+
+      const RANKS = [
+        { name: 'Academy Student', min: 0 },
+        { name: 'Genin', min: 8 },
+        { name: 'Chunin', min: 25 },
+        { name: 'Jonin', min: 60 },
+        { name: 'ANBU Black Ops', min: 120 },
+        { name: 'Legendary Sannin', min: 220 },
+        { name: 'Hokage', min: 380 }
+      ];
+
+      function getScoreRankLabel(score) {
+        if (!score) return 'TAP 1–10';
+        if (score <= 3) return 'Skip Filler 💀';
+        if (score <= 5) return 'Academy Warmup';
+        if (score <= 7) return 'Solid Chunin';
+        if (score === 8) return 'Jonin Heat 🔥';
+        if (score === 9) return 'Kage Level ⚡';
+        return 'ABSOLUTE PEAK 神回';
+      }
+
+      // ===================================================================
+      // 2. STATE & PERSISTENCE (localStorage + sessionStorage Kitsu Cache)
+      // ===================================================================
+      function defaultState() {
+        return {
+          tab: 'og', // 'og' | 'shippuden' | 'ost' | 'passport'
+          ninjaName: 'Konoha Newbie',
+          spoilerSafe: true,
+          filter: 'all',
+          selectedArcId: null,
+          searchQuery: '',
+          page: 1,
+          episodes: {
+            'og-1': {
+              watched: false, rating: 0, stickers: [], customQuote: null, pinnedClip: null,
+              comments: [{ id: 'c-seed-1', nick: 'IrukaFan', text: 'First episode still gives me chills! Welcome to Konoha!', spoiler: false }]
+            }
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const merged = { ...defaultState(), ...parsed };
+          if (!['og', 'shippuden', 'ost', 'passport'].includes(merged.tab)) merged.tab = 'og';
+          return merged;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      // Kitsu API Cache (in-memory + sessionStorage)
+      let kitsuCache = {};
+      try {
+        const cached = sessionStorage.getItem(KITSU_CACHE_KEY);
+        if (cached) kitsuCache = JSON.parse(cached);
+      } catch (e) {}
+
+      function saveKitsuCache() {
+        try { sessionStorage.setItem(KITSU_CACHE_KEY, JSON.stringify(kitsuCache)); } catch (e) {}
+      }
+
+      function getEpKey(series, num) {
+        return `${series === 'og' ? 'og' : 'sh'}-${num}`;
+      }
+
+      function getEpData(series, num) {
+        const k = getEpKey(series, num);
+        if (!state.episodes[k]) {
+          state.episodes[k] = { watched: false, rating: 0, stickers: [], customQuote: null, pinnedClip: null, comments: [] };
+        }
+        return state.episodes[k];
+      }
+
+      function getArcForEp(series, num) {
+        const arcs = series === 'og' ? OG_ARCS : SH_ARCS;
+        return arcs.find((a) => num >= a.start && num <= a.end) || arcs[0];
+      }
+
+      function getEpMeta(series, num) {
+        const k = getEpKey(series, num);
+        const arc = getArcForEp(series, num);
+        const type = getEpType(series, num);
+        const iconic = ICONIC_EPS[k];
+        const kitsu = kitsuCache[k];
+        const user = state.episodes[k];
+
+        const pool = ARC_QUOTE_POOLS[arc.theme] || ARC_QUOTE_POOLS.konoha;
+        const fallbackQuote = pool[(num - 1) % pool.length];
+
+        const title = (kitsu && kitsu.title) || (iconic && iconic.title) || `${arc.name} — Part ${num - arc.start + 1}`;
+        const synopsis = (kitsu && kitsu.synopsis) || (iconic && iconic.synopsis) || `${series === 'og' ? 'Naruto' : 'Naruto Shippuden'} Episode ${num} continues the ${arc.name} arc (${type.toUpperCase()}).`;
+        const quote = (user && user.customQuote && user.customQuote.text) || (iconic && iconic.quote) || fallbackQuote.q;
+        const speaker = (user && user.customQuote && user.customQuote.speaker) || (iconic && iconic.speaker) || fallbackQuote.s;
+        const thumb = (kitsu && kitsu.thumb) || null;
+
+        return { num, series, arc, type, title, synopsis, quote, speaker, thumb };
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const c = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto bg-ramen border-2 border-ink shadow-[3px_3px_0px_#181818] rounded-xl px-3.5 py-2 font-mono text-xs font-bold text-ink text-center transition-all duration-200 opacity-0 -translate-y-2';
+        el.textContent = msg;
+        c.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('opacity-0', '-translate-y-2'));
+        setTimeout(() => {
+          el.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(() => el.remove(), 220);
+        }, 2500);
+      }
+
+      // ===================================================================
+      // 3. CUSTOM ARC-THEMED SVG MANGA STILL ILLUSTRATIONS (INSTANT FALLBACK)
+      // ===================================================================
+      function buildArcSVG(theme, epNum) {
+        const scenes = {
+          bridge: { sky: '#93C5FD', sky2: '#E0F2FE', accent: '#1E3A8A', extra: '<path d="M0 78 Q80 62 160 78 L160 90 L0 90 Z" fill="#60A5FA"/><rect x="18" y="44" width="124" height="6" fill="#181818"/><rect x="34" y="28" width="6" height="50" fill="#181818"/><rect x="120" y="28" width="6" height="50" fill="#181818"/>' },
+          forest: { sky: '#86EFAC', sky2: '#DCFCE7', accent: '#166534', extra: '<polygon points="15,90 35,28 55,90" fill="#166534"/><polygon points="55,90 80,20 105,90" fill="#15803D"/><polygon points="105,90 130,32 155,90" fill="#166534"/>' },
+          konoha: { sky: '#FDBA74', sky2: '#FEF3C7', accent: '#EA580C', extra: '<circle cx="122" cy="26" r="14" fill="#FFB703" stroke="#181818" stroke-width="2"/><path d="M0 70 L32 42 L68 58 L108 38 L160 66 L160 90 L0 90 Z" fill="#C2410C" stroke="#181818" stroke-width="2"/>' },
+          sunset: { sky: '#FB923C', sky2: '#FDE047', accent: '#B91C1C', extra: '<circle cx="80" cy="48" r="22" fill="#FFFDF8" stroke="#181818" stroke-width="2"/><path d="M0 68 L160 68 L160 90 L0 90 Z" fill="#181818"/>' },
+          valley: { sky: '#60A5FA', sky2: '#FED7AA', accent: '#1D4ED8', extra: '<rect x="0" y="22" width="38" height="68" fill="#5A534A" stroke="#181818" stroke-width="2"/><rect x="122" y="22" width="38" height="68" fill="#5A534A" stroke="#181818" stroke-width="2"/><rect x="52" y="34" width="56" height="56" fill="#93C5FD"/>' },
+          desert: { sky: '#FCD34D', sky2: '#FEF3C7', accent: '#D97706', extra: '<path d="M0 64 Q45 48 95 66 T160 58 L160 90 L0 90 Z" fill="#F59E0B" stroke="#181818" stroke-width="2"/>' },
+          akatsuki: { sky: '#FCA5A5', sky2: '#181818', accent: '#D62828', extra: '<ellipse cx="46" cy="36" rx="18" ry="10" fill="#D62828" stroke="#FFFDF8" stroke-width="2"/><ellipse cx="116" cy="54" rx="20" ry="11" fill="#D62828" stroke="#FFFDF8" stroke-width="2"/>' },
+          rain: { sky: '#94A3B8', sky2: '#CBD5E1', accent: '#334155', extra: '<rect x="28" y="30" width="22" height="60" fill="#334155" stroke="#181818" stroke-width="2"/><rect x="68" y="18" width="26" height="72" fill="#1E293B" stroke="#181818" stroke-width="2"/><rect x="112" y="36" width="20" height="54" fill="#334155" stroke="#181818" stroke-width="2"/>' },
+          moon: { sky: '#3B0764', sky2: '#7F1D1D', accent: '#D62828', extra: '<circle cx="80" cy="40" r="22" fill="#D62828" stroke="#181818" stroke-width="2.5"/><circle cx="80" cy="40" r="14" fill="none" stroke="#181818" stroke-width="1.5"/><circle cx="80" cy="40" r="6" fill="none" stroke="#181818" stroke-width="1.5"/>' }
+        };
+        const sc = scenes[theme] || scenes.konoha;
+        return `
+          <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+            <defs>
+              <linearGradient id="g-${theme}-${epNum}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${sc.sky}" />
+                <stop offset="100%" stop-color="${sc.sky2}" />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="90" fill="url(#g-${theme}-${epNum})" />
+            ${sc.extra}
+            <rect x="6" y="6" width="38" height="16" rx="4" fill="#FFFDF8" stroke="#181818" stroke-width="1.8"/>
+            <text x="25" y="17" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#181818">EP ${epNum}</text>
+          </svg>
+        `;
+      }
+
+      // ===================================================================
+      // 4. KITSU API 1-FRAME EPISODE SCREENSHOT FETCHER
+      // ===================================================================
+      const pendingFetches = new Set();
+
+      async function fetchKitsuPage(series, startEp) {
+        const animeId = series === 'og' ? 11 : 1555;
+        const offset = Math.max(0, startEp - 1);
+        const batchKey = `${series}-${offset}`;
+        if (pendingFetches.has(batchKey)) return;
+
+        // Check if already cached
+        let allCached = true;
+        for (let i = startEp; i < startEp + PAGE_SIZE; i++) {
+          if (!kitsuCache[getEpKey(series, i)]) { allCached = false; break; }
+        }
+        if (allCached) return;
+
+        pendingFetches.add(batchKey);
+        try {
+          const url = `https://kitsu.io/api/edge/anime/${animeId}/episodes?page[limit]=${PAGE_SIZE}&page[offset]=${offset}`;
+          const res = await fetch(url, { headers: { Accept: 'application/vnd.api+json' } });
+          if (!res.ok) return;
+          const json = await res.json();
+          let updated = false;
+          (json.data || []).forEach((item) => {
+            const attr = item.attributes || {};
+            const num = attr.number;
+            if (!num) return;
+            const k = getEpKey(series, num);
+            kitsuCache[k] = {
+              title: attr.canonicalTitle || attr.titles?.en_us || attr.titles?.en_jp || null,
+              synopsis: attr.synopsis || attr.description || null,
+              thumb: (attr.thumbnail && (attr.thumbnail.original || attr.thumbnail.large || attr.thumbnail.medium)) || null
+            };
+            updated = true;
+          });
+          if (updated) {
+            saveKitsuCache();
+            if (state.tab === series) renderEpisodeList();
+            if (sheetCtx.open && sheetCtx.series === series) renderSheetFrame();
+          }
+        } catch (e) {
+          // Offline or rate-limited: custom SVG manga frames remain visible!
+        } finally {
+          pendingFetches.delete(batchKey);
+        }
+      }
+
+      // ===================================================================
+      // 5. NAVIGATION & HEADER
+      // ===================================================================
+      function switchTab(tab) {
+        state.tab = tab;
+        if (tab === 'og' || tab === 'shippuden') {
+          state.selectedArcId = null;
+          state.page = 1;
+          state.searchQuery = '';
+          document.getElementById('ep-search-input').value = '';
+        }
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+      });
+      document.getElementById('header-stats-btn').addEventListener('click', () => switchTab('passport'));
+
+      function renderHeaderAndNav() {
+        let totalW = 0;
+        Object.values(state.episodes).forEach((u) => { if (u.watched) totalW++; });
+        document.getElementById('header-watched-count').textContent = `${totalW}/720`;
+
+        const spBtn = document.getElementById('spoiler-toggle-btn');
+        if (state.spoilerSafe) {
+          spBtn.className = 'h-9 px-2.5 rounded-xl ink-btn font-mono text-[10px] font-bold flex items-center gap-1 bg-leaf text-card';
+          document.getElementById('spoiler-icon').textContent = '🙈';
+          document.getElementById('spoiler-text').textContent = 'SAFE';
+        } else {
+          spBtn.className = 'h-9 px-2.5 rounded-xl ink-btn font-mono text-[10px] font-bold flex items-center gap-1 bg-card text-ink';
+          document.getElementById('spoiler-icon').textContent = '👁️';
+          document.getElementById('spoiler-text').textContent = 'OPEN';
+        }
+
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          const active = btn.dataset.nav === state.tab;
+          btn.className = active
+            ? 'nav-tab-btn h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 ink-btn bg-naruto text-card'
+            : 'nav-tab-btn h-14 rounded-xl flex flex-col items-center justify-center gap-0.5 ink-btn bg-card text-ink';
+        });
+
+        const isEp = state.tab === 'og' || state.tab === 'shippuden';
+        document.getElementById('view-episodes').classList.toggle('hidden', !isEp);
+        document.getElementById('view-ost').classList.toggle('hidden', state.tab !== 'ost');
+        document.getElementById('view-ost').classList.toggle('flex', state.tab === 'ost');
+        document.getElementById('view-passport').classList.toggle('hidden', state.tab !== 'passport');
+        document.getElementById('view-passport').classList.toggle('flex', state.tab === 'passport');
+
+        updateMiniCassetteVisibility();
+      }
+
+      document.getElementById('spoiler-toggle-btn').addEventListener('click', () => {
+        state.spoilerSafe = !state.spoilerSafe;
+        saveState();
+        renderHeaderAndNav();
+        if (state.tab === 'og' || state.tab === 'shippuden') renderEpisodeList();
+        showToast(state.spoilerSafe ? 'Spoiler-Safe ON (Unwatched redacted!)' : 'Spoiler-Safe OFF');
+      });
+
+      // ===================================================================
+      // 6. EPISODES VIEW (HERO, ARCS, FILTERS, 20-PER-PAGE LIST)
+      // ===================================================================
+      function renderHeroAndFilters() {
+        const series = state.tab === 'shippuden' ? 'shippuden' : 'og';
+        document.getElementById('hero-og').classList.toggle('hidden', series !== 'og');
+        document.getElementById('hero-sh').classList.toggle('hidden', series !== 'shippuden');
+
+        let ogW = 0, shW = 0;
+        Object.entries(state.episodes).forEach(([k, u]) => {
+          if (u.watched) { if (k.startsWith('og-')) ogW++; else shW++; }
+        });
+        document.getElementById('og-hero-progress').textContent = `${ogW}/220 Watched`;
+        document.getElementById('sh-hero-progress').textContent = `${shW}/500 Watched`;
+
+        document.querySelectorAll('.ep-filter-pill').forEach((btn) => {
+          const active = btn.dataset.epFilter === state.filter;
+          btn.className = active
+            ? 'ep-filter-pill h-9 rounded-xl font-mono text-[11px] font-bold ink-btn bg-ink text-ramen'
+            : 'ep-filter-pill h-9 rounded-xl font-mono text-[11px] font-bold ink-btn bg-card text-ink';
+        });
+      }
+
+      document.querySelectorAll('.ep-filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.epFilter;
+          state.page = 1;
+          saveState();
+          renderHeroAndFilters();
+          renderEpisodeList();
+        });
+      });
+
+      document.getElementById('ep-search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim().toLowerCase();
+        state.page = 1;
+        renderEpisodeList();
+      });
+
+      function renderArcs() {
+        const series = state.tab === 'shippuden' ? 'shippuden' : 'og';
+        const arcs = series === 'og' ? OG_ARCS : SH_ARCS;
+        document.getElementById('clear-arc-btn').classList.toggle('hidden', !state.selectedArcId);
+
+        document.getElementById('arc-pills-row').innerHTML = arcs.map((a) => {
+          const active = state.selectedArcId === a.id;
+          return `
+            <button
+              type="button"
+              data-arc="${a.id}"
+              class="snap-start shrink-0 px-3 py-2 rounded-xl ink-btn text-left ${active ? 'bg-ramen text-ink' : 'bg-card text-ink'}"
+            >
+              <div class="font-comic text-base tracking-wide leading-none whitespace-nowrap">${esc(a.name)}</div>
+              <div class="font-mono text-[9px] font-bold text-pencil mt-0.5">EP ${a.start}–${a.end}</div>
+            </button>
+          `;
+        }).join('');
+
+        renderArcScrapbookCard();
+      }
+
+      function renderArcScrapbookCard() {
+        const card = document.getElementById('arc-scrapbook-card');
+        if (!state.selectedArcId) { card.classList.add('hidden'); return; }
+        const series = state.tab === 'shippuden' ? 'shippuden' : 'og';
+        const arc = (series === 'og' ? OG_ARCS : SH_ARCS).find((a) => a.id === state.selectedArcId);
+        if (!arc) { card.classList.add('hidden'); return; }
+
+        const total = arc.end - arc.start + 1;
+        let canon = 0, watched = 0, sum = 0, rated = 0;
+        for (let i = arc.start; i <= arc.end; i++) {
+          if (getEpType(series, i) !== 'filler') canon++;
+          const u = state.episodes[getEpKey(series, i)];
+          if (u?.watched) watched++;
+          if (u?.rating > 0) { sum += u.rating; rated++; }
+        }
+        document.getElementById('arc-card-range').textContent = `EPS ${arc.start}–${arc.end}`;
+        document.getElementById('arc-card-canon').textContent = `${Math.round((canon / total) * 100)}% CANON`;
+        document.getElementById('arc-card-name').textContent = arc.name;
+        document.getElementById('arc-card-avg').textContent = rated > 0 ? `${(sum / rated).toFixed(1)}` : '—';
+        document.getElementById('arc-card-prog-txt').textContent = `${watched} / ${total}`;
+        document.getElementById('arc-card-prog-bar').style.width = `${Math.round((watched / total) * 100)}%`;
+        card.classList.remove('hidden');
+      }
+
+      document.getElementById('arc-pills-row').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-arc]');
+        if (!btn) return;
+        state.selectedArcId = state.selectedArcId === btn.dataset.arc ? null : btn.dataset.arc;
+        state.page = 1;
+        saveState();
+        renderArcs();
+        renderEpisodeList();
+      });
+      document.getElementById('clear-arc-btn').addEventListener('click', () => {
+        state.selectedArcId = null;
+        state.page = 1;
+        saveState();
+        renderArcs();
+        renderEpisodeList();
+      });
+
+      function renderEpisodeList() {
+        const series = state.tab === 'shippuden' ? 'shippuden' : 'og';
+        const maxEp = series === 'og' ? 220 : 500;
+        const arcs = series === 'og' ? OG_ARCS : SH_ARCS;
+        const activeArc = state.selectedArcId ? arcs.find((a) => a.id === state.selectedArcId) : null;
+        const start = activeArc ? activeArc.start : 1;
+        const end = activeArc ? activeArc.end : maxEp;
+
+        const matching = [];
+        for (let num = start; num <= end; num++) {
+          const meta = getEpMeta(series, num);
+          const u = state.episodes[getEpKey(series, num)] || { watched: false, rating: 0, comments: [] };
+          if (state.filter !== 'all' && meta.type !== state.filter) continue;
+          if (state.searchQuery) {
+            const hay = `${num} ep ${num} ${meta.title} ${meta.quote} ${meta.speaker} ${meta.arc.name}`.toLowerCase();
+            if (!hay.includes(state.searchQuery)) continue;
+          }
+          matching.push({ meta, u });
+        }
+
+        const totalPages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+        const sliceStart = (state.page - 1) * PAGE_SIZE;
+        const pageItems = matching.slice(sliceStart, sliceStart + PAGE_SIZE);
+
+        // Trigger Kitsu real-frame fetch for the first episode of this visible page
+        if (pageItems.length > 0) {
+          fetchKitsuPage(series, pageItems[0].meta.num);
+        }
+
+        document.getElementById('ep-count-label').textContent = matching.length
+          ? `Showing ${sliceStart + 1}–${sliceStart + pageItems.length} of ${matching.length}`
+          : '0 episodes found';
+        document.getElementById('ep-page-label').textContent = `PAGE ${state.page} / ${totalPages}`;
+        document.getElementById('page-indicator-pill').textContent = `${state.page} / ${totalPages}`;
+        document.getElementById('prev-page-btn').disabled = state.page <= 1;
+        document.getElementById('next-page-btn').disabled = state.page >= totalPages;
+
+        const typeColors = {
+          canon: 'bg-leaf text-card',
+          mixed: 'bg-sky text-card',
+          filler: 'bg-paper text-pencil'
+        };
+
+        const listEl = document.getElementById('episode-cards-list');
+        if (pageItems.length === 0) {
+          listEl.innerHTML = `<div class="bg-card ink-box rounded-2xl p-8 text-center font-hand text-lg text-pencil">No episodes match your search or filter!</div>`;
+          return;
+        }
+
+        listEl.innerHTML = pageItems.map(({ meta, u }) => {
+          const redacted = state.spoilerSafe && !u.watched;
+          const svgFrame = buildArcSVG(meta.arc.theme, meta.num);
+          const isPeak = u.rating === 10;
+
+          return `
+            <article
+              data-open-ep="${meta.num}"
+              class="relative bg-card ink-box ink-card-tap rounded-2xl p-3 space-y-2.5 cursor-pointer"
+            >
+              <!-- Top Row: 16:9 Thumbnail Frame + Info -->
+              <div class="flex gap-3">
+                <!-- 16:9 Episode Frame -->
+                <div class="relative w-32 aspect-video shrink-0 rounded-xl border-2 border-ink overflow-hidden bg-ink">
+                  <div class="w-full h-full ${redacted ? 'spoiler-blur-img' : ''}">
+                    ${svgFrame}
+                    ${meta.thumb ? `<img src="${esc(meta.thumb)}" alt="Ep ${meta.num}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />` : ''}
+                  </div>
+                  ${redacted ? `<div class="absolute inset-0 bg-ink/55 flex items-center justify-center"><span class="px-1.5 py-0.5 bg-ramen text-ink font-mono text-[8px] font-bold -rotate-6 border border-ink">REDACTED</span></div>` : ''}
+                  ${u.watched ? `<div class="hanko-stamp absolute top-1 right-1 px-1 py-0.5 rounded text-[9px] font-bold leading-none">済</div>` : ''}
+                </div>
+
+                <!-- Episode Title & Badges -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="font-mono text-[11px] font-bold text-naruto">EP ${meta.num}</span>
+                      <span class="px-1.5 py-0.5 rounded border border-ink font-mono text-[8px] font-bold uppercase ${typeColors[meta.type]}">${meta.type}</span>
+                      ${isPeak ? `<span class="px-1.5 py-0.5 bg-hanko text-card rounded font-mono text-[8px] font-bold">神回</span>` : ''}
+                    </div>
+                    ${
+                      redacted
+                        ? `<div class="spoiler-tape px-2 py-0.5 mt-1 font-mono text-[10px] font-bold truncate">SPOILER REDACTED</div>`
+                        : `<h3 class="font-comic text-lg tracking-wide text-ink leading-tight mt-0.5 line-clamp-2">${esc(meta.title)}</h3>`
+                    }
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="font-mono text-[10px] font-bold ${u.rating > 0 ? 'text-ink bg-ramen px-1.5 py-0.5 rounded border border-ink' : 'text-pencil'}">
+                      ${u.rating > 0 ? `★ ${u.rating}/10` : 'Tap to Rate'}
+                    </span>
+                    <button
+                      type="button"
+                      data-quick-stamp="${meta.num}"
+                      class="h-8 px-2.5 rounded-lg border-2 border-ink font-mono text-[10px] font-bold ${u.watched ? 'bg-leaf text-card' : 'bg-paper text-ink'}"
+                    >
+                      ${u.watched ? '✓ 済' : 'WATCH'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Episode Quote Mini Speech Strip -->
+              <div class="bg-paper border-2 border-ink/80 rounded-xl px-2.5 py-1.5 flex items-start gap-2">
+                <span class="text-sm leading-none mt-0.5">💬</span>
+                <div class="min-w-0 flex-1">
+                  <p class="font-hand text-sm text-ink leading-snug line-clamp-2">“${esc(meta.quote)}”</p>
+                  <div class="font-mono text-[9px] font-bold text-hanko">— ${esc(meta.speaker)}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('prev-page-btn').addEventListener('click', () => {
+        if (state.page > 1) { state.page--; renderEpisodeList(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      });
+      document.getElementById('next-page-btn').addEventListener('click', () => {
+        state.page++; renderEpisodeList(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('episode-cards-list').addEventListener('click', (e) => {
+        const series = state.tab === 'shippuden' ? 'shippuden' : 'og';
+        const stampBtn = e.target.closest('[data-quick-stamp]');
+        if (stampBtn) {
+          e.stopPropagation();
+          const num = parseInt(stampBtn.dataset.quickStamp, 10);
+          const u = getEpData(series, num);
+          u.watched = !u.watched;
+          saveState();
+          renderHeaderAndNav();
+          renderHeroAndFilters();
+          renderArcScrapbookCard();
+          renderEpisodeList();
+          if (u.watched) showToast(`EP ${num} stamped 済 WATCHED!`);
+          return;
+        }
+        const card = e.target.closest('[data-open-ep]');
+        if (card) openEpSheet(series, parseInt(card.dataset.openEp, 10));
+      });
+
+      // ===================================================================
+      // 7. SLIDE-UP EPISODE DETAIL SHEET + 15s SCENE REEL + PINNED CLIPS
+      // ===================================================================
+      let sheetCtx = { open: false, series: 'og', num: 1, revealed: false };
+      let reelInterval = null;
+      let reelSec = 0;
+
+      function stopSceneReel() {
+        clearInterval(reelInterval);
+        reelInterval = null;
+        reelSec = 0;
+        document.getElementById('reel-overlay').classList.add('hidden');
+        document.getElementById('stage-frame-wrap').classList.remove('reel-ken-burns');
+        document.getElementById('btn-reel-label').textContent = '15s SCENE REEL';
+      }
+
+      function clearPinnedEmbed() {
+        const emb = document.getElementById('stage-yt-embed');
+        emb.innerHTML = '';
+        emb.classList.add('hidden');
+      }
+
+      function openEpSheet(series, num) {
+        stopSceneReel();
+        clearPinnedEmbed();
+        sheetCtx = { open: true, series, num, revealed: false };
+        fetchKitsuPage(series, num);
+        renderEpSheet();
+        const bd = document.getElementById('ep-sheet-backdrop');
+        bd.classList.remove('hidden');
+        bd.classList.add('flex');
+      }
+
+      function closeEpSheet() {
+        stopSceneReel();
+        clearPinnedEmbed();
+        sheetCtx.open = false;
+        const bd = document.getElementById('ep-sheet-backdrop');
+        bd.classList.add('hidden');
+        bd.classList.remove('flex');
+      }
+
+      function renderSheetFrame() {
+        const meta = getEpMeta(sheetCtx.series, sheetCtx.num);
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        const redacted = state.spoilerSafe && !u.watched && !sheetCtx.revealed;
+
+        document.getElementById('stage-svg-fallback').innerHTML = buildArcSVG(meta.arc.theme, meta.num);
+        const img = document.getElementById('stage-real-img');
+        if (meta.thumb) {
+          img.src = meta.thumb;
+          img.classList.remove('hidden');
+          img.onerror = () => img.classList.add('hidden');
+        } else {
+          img.classList.add('hidden');
+        }
+
+        document.getElementById('stage-spoiler-curtain').classList.toggle('hidden', !redacted);
+      }
+
+      function renderEpSheet() {
+        const { series, num, revealed } = sheetCtx;
+        const meta = getEpMeta(series, num);
+        const u = getEpData(series, num);
+        const maxEp = series === 'og' ? 220 : 500;
+        const redacted = state.spoilerSafe && !u.watched && !revealed;
+
+        document.getElementById('sheet-series-tag').textContent = series === 'og' ? 'OG NARUTO' : 'SHIPPUDEN';
+        document.getElementById('sheet-ep-num').textContent = `EP ${num}`;
+        document.getElementById('sheet-type-tag').textContent = meta.type.toUpperCase();
+        document.getElementById('sheet-arc-label').textContent = meta.arc.name;
+        document.getElementById('sheet-ep-title').textContent = redacted ? 'SPOILER REDACTED (Tap Reveal)' : meta.title;
+        document.getElementById('sheet-synopsis').textContent = redacted ? 'Tap "TAP TO REVEAL FRAME" above or mark watched to read the summary.' : meta.synopsis;
+
+        renderSheetFrame();
+
+        // YouTube Clip Search URL
+        const ytQuery = `${series === 'og' ? 'Naruto' : 'Naruto Shippuden'} Episode ${num} best scene clip`;
+        document.getElementById('btn-yt-search').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}`;
+
+        // Pinned Clip UI
+        const hasPin = !!(u.pinnedClip && u.pinnedClip.videoId);
+        document.getElementById('play-pinned-clip-btn').classList.toggle('hidden', !hasPin);
+        document.getElementById('remove-pinned-clip-btn').classList.toggle('hidden', !hasPin);
+        document.getElementById('pin-clip-toggle-label').textContent = hasPin ? 'Edit Pinned YouTube Clip' : 'Pin a 10–30s YouTube Clip';
+
+        // Watched Hanko Button
+        const wBtn = document.getElementById('sheet-watch-btn');
+        if (u.watched) {
+          wBtn.className = 'w-full h-12 rounded-2xl ink-btn font-comic text-xl tracking-wider flex items-center justify-center gap-2 bg-leaf text-card';
+          document.getElementById('sheet-watch-label').textContent = '済 WATCHED! (STAMPED)';
+        } else {
+          wBtn.className = 'w-full h-12 rounded-2xl ink-btn font-comic text-xl tracking-wider flex items-center justify-center gap-2 bg-card text-ink';
+          document.getElementById('sheet-watch-label').textContent = 'STAMP AS WATCHED (済)';
+        }
+
+        // Quote Bubble
+        document.getElementById('sheet-quote-text').textContent = `“${meta.quote}”`;
+        document.getElementById('sheet-quote-speaker').textContent = `— ${meta.speaker}`;
+
+        // 1-10 Rating Grid
+        document.getElementById('sheet-score-rank').textContent = u.rating > 0 ? `${u.rating}/10 • ${getScoreRankLabel(u.rating)}` : 'TAP 1–10';
+        document.getElementById('sheet-rating-grid').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `
+          <button
+            type="button"
+            data-score="${n}"
+            class="h-11 rounded-xl ink-btn font-mono text-sm font-bold ${n <= u.rating ? 'bg-naruto text-card' : 'bg-paper text-ink'}"
+          >${n}</button>
+        `).join('');
+
+        // Sticker Reactions
+        const stickers = u.stickers || [];
+        document.getElementById('sheet-stickers').innerHTML = STICKER_REACTIONS.map((st) => {
+          const on = stickers.includes(st);
+          return `
+            <button
+              type="button"
+              data-sticker="${esc(st)}"
+              class="h-9 px-3 rounded-xl ink-btn font-mono text-[11px] font-bold ${on ? 'bg-ramen text-ink' : 'bg-card text-pencil'}"
+            >${esc(st)}</button>
+          `;
+        }).join('');
+
+        // Comments
+        document.getElementById('comment-nick-input').value = state.ninjaName || '';
+        const comments = u.comments || [];
+        document.getElementById('sheet-comment-count').textContent = `${comments.length} comment${comments.length === 1 ? '' : 's'}`;
+        const cList = document.getElementById('sheet-comments-list');
+        if (comments.length === 0) {
+          cList.innerHTML = `<p class="font-hand text-base text-pencil text-center py-2">No comments yet. Be the first shinobi to review!</p>`;
+        } else {
+          cList.innerHTML = comments.map((c) => `
+            <div class="bg-card border-2 border-ink rounded-xl p-2.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] font-bold text-naruto">${esc(c.nick || 'Shinobi')}</span>
+                <button type="button" data-del-comment="${c.id}" class="font-mono text-[10px] font-bold text-hanko">DEL</button>
+              </div>
+              ${
+                c.spoiler
+                  ? `<div class="spoiler-tape px-2.5 py-1.5 font-mono text-xs font-bold cursor-pointer" onclick="this.className='text-sm text-ink'; this.textContent=${JSON.stringify(c.text)}">SPOILER TAPE (TAP TO REVEAL)</div>`
+                  : `<p class="text-sm text-ink">${esc(c.text)}</p>`
+              }
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('sheet-prev-btn').disabled = num <= 1;
+        document.getElementById('sheet-next-btn').disabled = num >= maxEp;
+      }
+
+      // 15s Scene Reel Logic
+      document.getElementById('btn-play-reel').addEventListener('click', () => {
+        if (reelInterval) { stopSceneReel(); return; }
+        clearPinnedEmbed();
+        sheetCtx.revealed = true;
+        document.getElementById('stage-spoiler-curtain').classList.add('hidden');
+
+        const meta = getEpMeta(sheetCtx.series, sheetCtx.num);
+        const overlay = document.getElementById('reel-overlay');
+        const wrap = document.getElementById('stage-frame-wrap');
+        const subEl = document.getElementById('reel-subtitle');
+        const timerEl = document.getElementById('reel-timer');
+        const barEl = document.getElementById('reel-bar');
+
+        overlay.classList.remove('hidden');
+        wrap.classList.remove('reel-ken-burns');
+        void wrap.offsetWidth;
+        wrap.classList.add('reel-ken-burns');
+        document.getElementById('btn-reel-label').textContent = '■ STOP REEL';
+
+        reelSec = 0;
+        const lines = [
+          `“${meta.quote}” — ${meta.speaker}`,
+          meta.synopsis.slice(0, 110) + (meta.synopsis.length > 110 ? '...' : '')
+        ];
+
+        const updateReel = () => {
+          const pct = Math.min(100, (reelSec / 15) * 100);
+          barEl.style.width = `${pct}%`;
+          const s = Math.floor(reelSec);
+          timerEl.textContent = `0:${s < 10 ? '0' + s : s} / 0:15`;
+          subEl.textContent = reelSec < 7.5 ? lines[0] : lines[1];
+          reelSec += 0.2;
+          if (reelSec > 15.2) stopSceneReel();
+        };
+        updateReel();
+        reelInterval = setInterval(updateReel, 200);
+      });
+
+      // Pin a 10–30s YouTube Clip
+      function extractYouTubeId(url) {
+        try {
+          const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+          return m ? m[1] : null;
+        } catch (e) { return null; }
+      }
+
+      document.getElementById('toggle-pin-clip-btn').addEventListener('click', () => {
+        document.getElementById('pin-clip-form').classList.toggle('hidden');
+      });
+
+      document.getElementById('pin-clip-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = document.getElementById('pin-yt-url').value.trim();
+        const vid = extractYouTubeId(url);
+        if (!vid) { showToast('Paste a valid YouTube link!'); return; }
+        const start = Math.max(0, parseInt(document.getElementById('pin-yt-start').value, 10) || 0);
+        const dur = Math.min(30, Math.max(10, parseInt(document.getElementById('pin-yt-dur').value, 10) || 20));
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.pinnedClip = { videoId: vid, start, end: start + dur };
+        saveState();
+        document.getElementById('pin-clip-form').classList.add('hidden');
+        renderEpSheet();
+        showToast(`Pinned ${dur}s YouTube clip!`);
+      });
+
+      document.getElementById('play-pinned-clip-btn').addEventListener('click', () => {
+        stopSceneReel();
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        if (!u.pinnedClip) return;
+        const { videoId, start, end } = u.pinnedClip;
+        const emb = document.getElementById('stage-yt-embed');
+        emb.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?start=${start}&end=${end}&autoplay=1&rel=0" title="Pinned Clip" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        emb.classList.remove('hidden');
+      });
+
+      document.getElementById('remove-pinned-clip-btn').addEventListener('click', () => {
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.pinnedClip = null;
+        clearPinnedEmbed();
+        saveState();
+        renderEpSheet();
+        showToast('Pinned clip removed.');
+      });
+
+      // Sheet Event Listeners
+      document.getElementById('sheet-close-btn').addEventListener('click', closeEpSheet);
+      document.getElementById('ep-sheet-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'ep-sheet-backdrop') closeEpSheet();
+      });
+      document.getElementById('stage-reveal-btn').addEventListener('click', () => {
+        sheetCtx.revealed = true;
+        renderEpSheet();
+      });
+      document.getElementById('sheet-watch-btn').addEventListener('click', () => {
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.watched = !u.watched;
+        saveState();
+        renderEpSheet();
+        renderAll();
+        if (u.watched) showToast(`EP ${sheetCtx.num} stamped 済 WATCHED!`);
+      });
+      document.getElementById('sheet-rating-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-score]');
+        if (!btn) return;
+        const score = parseInt(btn.dataset.score, 10);
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.rating = score;
+        u.watched = true;
+        saveState();
+        renderEpSheet();
+        renderAll();
+        showToast(`Scored ${score}/10 — ${getScoreRankLabel(score)}`);
+      });
+      document.getElementById('sheet-stickers').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sticker]');
+        if (!btn) return;
+        const st = btn.dataset.sticker;
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.stickers = u.stickers || [];
+        u.stickers = u.stickers.includes(st) ? u.stickers.filter((x) => x !== st) : [...u.stickers, st];
+        saveState();
+        renderEpSheet();
+      });
+      document.getElementById('toggle-add-quote-btn').addEventListener('click', () => {
+        document.getElementById('add-quote-form').classList.toggle('hidden');
+      });
+      document.getElementById('add-quote-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = document.getElementById('custom-quote-input').value.trim();
+        const speaker = document.getElementById('custom-speaker-input').value.trim();
+        if (!text || !speaker) return;
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.customQuote = { text, speaker };
+        saveState();
+        document.getElementById('custom-quote-input').value = '';
+        document.getElementById('custom-speaker-input').value = '';
+        document.getElementById('add-quote-form').classList.add('hidden');
+        renderEpSheet();
+        if (state.tab === 'og' || state.tab === 'shippuden') renderEpisodeList();
+        showToast('Quote pinned to episode & Quote Wall!');
+      });
+      document.getElementById('comment-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nick = document.getElementById('comment-nick-input').value.trim() || state.ninjaName || 'Shinobi';
+        const text = document.getElementById('comment-body-input').value.trim();
+        const spoiler = document.getElementById('comment-spoiler-chk').checked;
+        if (!text) return;
+        state.ninjaName = nick;
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.comments = u.comments || [];
+        u.comments.unshift({ id: 'c-' + Date.now(), nick, text, spoiler });
+        document.getElementById('comment-body-input').value = '';
+        document.getElementById('comment-spoiler-chk').checked = false;
+        saveState();
+        renderEpSheet();
+        showToast('Comment posted!');
+      });
+      document.getElementById('sheet-comments-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-comment]');
+        if (!btn) return;
+        const u = getEpData(sheetCtx.series, sheetCtx.num);
+        u.comments = (u.comments || []).filter((c) => c.id !== btn.dataset.delComment);
+        saveState();
+        renderEpSheet();
+      });
+      document.getElementById('sheet-prev-btn').addEventListener('click', () => {
+        if (sheetCtx.num > 1) openEpSheet(sheetCtx.series, sheetCtx.num - 1);
+      });
+      document.getElementById('sheet-next-btn').addEventListener('click', () => {
+        const maxEp = sheetCtx.series === 'og' ? 220 : 500;
+        if (sheetCtx.num < maxEp) openEpSheet(sheetCtx.series, sheetCtx.num + 1);
+      });
+
+      // ===================================================================
+      // 8. 26-TRACK RETRO CASSETTE OST PLAYER (WEB AUDIO PENTATONIC SYNTH)
+      // ===================================================================
+      let trackIdx = 0;
+      let isPlaying = false;
+      let hasPlayedOnce = false;
+      let isShuffle = false;
+      let isLoop = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let noteTimer = null;
+      let progTimer = null;
+      let trackProg = 0;
+
+      const PENTATONIC = {
+        flute: [220.0, 246.94, 261.63, 329.63, 349.23, 440.0, 493.88],
+        koto: [293.66, 329.63, 392.0, 440.0, 523.25, 587.33],
+        box: [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5],
+        taiko: [146.83, 164.81, 196.0, 220.0, 293.66, 329.63]
+      };
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = parseFloat(document.getElementById('ost-volume-slider').value) * 0.25;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playSynthNote(step) {
+        if (!audioCtx || !isPlaying) return;
+        const trk = OST_TRACKS[trackIdx];
+        const scale = PENTATONIC[trk.mode] || PENTATONIC.flute;
+        const freq = scale[(trackIdx * 5 + step * 3) % scale.length];
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = trk.mode === 'taiko' ? 'sawtooth' : trk.mode === 'koto' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const dur = trk.mode === 'taiko' ? 0.35 : trk.mode === 'box' ? 0.9 : 1.4;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.45, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        osc.connect(gain); gain.connect(masterGain);
+        osc.start(now); osc.stop(now + dur + 0.05);
+      }
+
+      function startTape() {
+        ensureAudio();
+        isPlaying = true;
+        hasPlayedOnce = true;
+        clearInterval(noteTimer); clearInterval(progTimer);
+        let step = 0;
+        const trk = OST_TRACKS[trackIdx];
+        const tempo = trk.mode === 'taiko' ? 320 : trk.mode === 'box' ? 580 : 760;
+        playSynthNote(step++);
+        noteTimer = setInterval(() => playSynthNote(step++), tempo);
+        progTimer = setInterval(() => {
+          trackProg += 1;
+          if (trackProg >= 100) { trackProg = 0; if (!isLoop) nextTrack(); }
+          document.getElementById('ost-progress-bar').style.width = `${trackProg}%`;
+        }, 1000);
+        renderOST();
+      }
+
+      function pauseTape() {
+        isPlaying = false;
+        clearInterval(noteTimer); clearInterval(progTimer);
+        renderOST();
+      }
+
+      function selectTrack(idx, autoPlay = true) {
+        trackIdx = (idx + OST_TRACKS.length) % OST_TRACKS.length;
+        trackProg = 0;
+        document.getElementById('ost-progress-bar').style.width = '0%';
+        if (autoPlay) startTape();
+        else renderOST();
+      }
+
+      function nextTrack() {
+        if (isShuffle) selectTrack(Math.floor(Math.random() * OST_TRACKS.length), isPlaying);
+        else selectTrack(trackIdx + 1, isPlaying);
+      }
+
+      function updateMiniCassetteVisibility() {
+        const bar = document.getElementById('mini-cassette-bar');
+        bar.classList.toggle('hidden', !(hasPlayedOnce && state.tab !== 'ost'));
+      }
+
+      function renderOST() {
+        const trk = OST_TRACKS[trackIdx];
+        const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent('Naruto OST ' + trk.title)}`;
+        document.getElementById('ost-now-title').textContent = trk.title;
+        document.getElementById('ost-now-ts').textContent = `SIDE A • ${trk.ts}`;
+        document.getElementById('ost-mood-badge').textContent = trk.mode.toUpperCase();
+        document.getElementById('ost-yt-link').href = yt;
+        document.getElementById('ost-play-btn').textContent = isPlaying ? '⏸' : '▶';
+        document.getElementById('reel-left').classList.toggle('reel-spinning', isPlaying);
+        document.getElementById('reel-right').classList.toggle('reel-spinning', isPlaying);
+        document.getElementById('ost-shuffle-btn').classList.toggle('bg-ramen', isShuffle);
+        document.getElementById('ost-loop-btn').classList.toggle('bg-ramen', isLoop);
+
+        // Mini Bar
+        document.getElementById('mini-track-title').textContent = trk.title;
+        document.getElementById('mini-track-ts').textContent = `${trk.ts} • KONOHA TAPE`;
+        document.getElementById('mini-play-btn').textContent = isPlaying ? '⏸' : '▶';
+        document.getElementById('mini-reel').classList.toggle('reel-spinning', isPlaying);
+        updateMiniCassetteVisibility();
+
+        document.getElementById('ost-playlist').innerHTML = OST_TRACKS.map((t, i) => {
+          const active = i === trackIdx;
+          const link = `https://www.youtube.com/results?search_query=${encodeURIComponent('Naruto OST ' + t.title)}`;
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 border-ink ${active ? 'bg-ramen shadow-[3px_3px_0px_#181818]' : 'bg-card shadow-[2px_2px_0px_#181818]'}">
+              <button type="button" data-ost-idx="${i}" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
+                <span class="font-mono text-[11px] font-bold text-hanko w-10 shrink-0">${t.ts}</span>
+                <span class="font-sans font-bold text-sm text-ink truncate">${esc(t.title)}</span>
+              </button>
+              <a href="${link}" target="_blank" rel="noopener noreferrer" class="h-8 px-2.5 rounded-lg bg-hanko text-card border border-ink font-mono text-[10px] font-bold flex items-center shrink-0">YT ▶</a>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('ost-play-btn').addEventListener('click', () => isPlaying ? pauseTape() : startTape());
+      document.getElementById('mini-play-btn').addEventListener('click', () => isPlaying ? pauseTape() : startTape());
+      document.getElementById('ost-prev-btn').addEventListener('click', () => selectTrack(trackIdx - 1, isPlaying));
+      document.getElementById('ost-next-btn').addEventListener('click', nextTrack);
+      document.getElementById('mini-next-btn').addEventListener('click', nextTrack);
+      document.getElementById('mini-open-ost').addEventListener('click', () => switchTab('ost'));
+      document.getElementById('ost-shuffle-btn').addEventListener('click', () => { isShuffle = !isShuffle; renderOST(); });
+      document.getElementById('ost-loop-btn').addEventListener('click', () => { isLoop = !isLoop; renderOST(); });
+      document.getElementById('ost-volume-slider').addEventListener('input', (e) => {
+        if (masterGain) masterGain.gain.value = parseFloat(e.target.value) * 0.25;
+      });
+      document.getElementById('ost-playlist').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ost-idx]');
+        if (btn) selectTrack(parseInt(btn.dataset.ostIdx, 10), true);
+      });
+
+      // ===================================================================
+      // 9. SHINOBI PASSPORT / HALL OF FAME / NARUTO ON TOP BURST
+      // ===================================================================
+      function renderPassport() {
+        let ogW = 0, shW = 0, rated = [], quotes = [];
+        Object.entries(state.episodes).forEach(([k, u]) => {
+          const [p, nStr] = k.split('-');
+          const series = p === 'og' ? 'og' : 'shippuden';
+          const num = parseInt(nStr, 10);
+          if (u.watched) { if (series === 'og') ogW++; else shW++; }
+          if (u.rating > 0) rated.push({ series, num, rating: u.rating, meta: getEpMeta(series, num) });
+          if (u.customQuote && u.customQuote.text) quotes.push({ series, num, ...u.customQuote });
+        });
+
+        const pts = ogW + shW + rated.length;
+        let rank = RANKS[0].name;
+        for (const r of RANKS) { if (pts >= r.min) rank = r.name; }
+
+        document.getElementById('passport-name-input').value = state.ninjaName || 'Konoha Newbie';
+        document.getElementById('passport-rank-label').textContent = rank;
+        document.getElementById('pass-og-txt').textContent = `${ogW} / 220`;
+        document.getElementById('pass-og-bar').style.width = `${Math.round((ogW / 220) * 100)}%`;
+        document.getElementById('pass-sh-txt').textContent = `${shW} / 500`;
+        document.getElementById('pass-sh-bar').style.width = `${Math.round((shW / 500) * 100)}%`;
+
+        document.getElementById('hof-avg-pill').textContent = rated.length
+          ? `AVG ${(rated.reduce((s, r) => s + r.rating, 0) / rated.length).toFixed(1)}`
+          : 'AVG —';
+
+        rated.sort((a, b) => b.rating - a.rating || a.num - b.num);
+        const hofEl = document.getElementById('hof-list');
+        if (rated.length === 0) {
+          hofEl.innerHTML = `<p class="font-hand text-base text-pencil text-center py-2">Rate episodes to build your 神回 Hall of Fame!</p>`;
+        } else {
+          hofEl.innerHTML = rated.slice(0, 10).map((item, i) => `
+            <div data-hof-s="${item.series}" data-hof-n="${item.num}" class="bg-paper border-2 border-ink rounded-xl px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-comic text-lg text-hanko w-6">#${i + 1}</span>
+                <div class="min-w-0">
+                  <div class="font-sans font-bold text-xs text-ink truncate">${esc(item.meta.title)}</div>
+                  <div class="font-mono text-[9px] font-bold text-pencil">${item.series === 'og' ? 'OG' : 'Shippuden'} • EP ${item.num}</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 bg-ramen border border-ink rounded font-mono text-xs font-bold text-ink shrink-0">★ ${item.rating}</span>
+            </div>
+          `).join('');
+        }
+
+        const qEl = document.getElementById('quote-wall-list');
+        if (quotes.length === 0) {
+          qEl.innerHTML = `<p class="font-hand text-base text-pencil text-center py-2">Add a favorite quote inside any episode to pin it here!</p>`;
+        } else {
+          qEl.innerHTML = quotes.map((q) => `
+            <div class="bg-paper border-2 border-ink rounded-xl p-2.5">
+              <p class="font-hand text-base text-ink">“${esc(q.text)}”</p>
+              <div class="font-mono text-[9px] font-bold text-hanko text-right">— ${esc(q.speaker)} (${q.series === 'og' ? 'OG' : 'SH'} EP ${q.num})</div>
+            </div>
+          `).join('');
+        }
+      }
+
+      document.getElementById('passport-name-input').addEventListener('change', (e) => {
+        state.ninjaName = e.target.value.trim() || 'Konoha Newbie';
+        saveState();
+        showToast(`Shinobi ID updated: ${state.ninjaName}`);
+      });
+
+      document.getElementById('hof-list').addEventListener('click', (e) => {
+        const row = e.target.closest('[data-hof-n]');
+        if (row) openEpSheet(row.dataset.hofS, parseInt(row.dataset.hofN, 10));
+      });
+
+      document.getElementById('random-banger-btn').addEventListener('click', () => {
+        const keys = Object.keys(ICONIC_EPS);
+        const pick = keys[Math.floor(Math.random() * keys.length)];
+        const [p, n] = pick.split('-');
+        openEpSheet(p === 'og' ? 'og' : 'shippuden', parseInt(n, 10));
+      });
+
+      document.getElementById('naruto-on-top-btn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const stickers = ['🍥', '🍃', '🍜', '⚡', 'DATTEBAYO!', 'BELIEVE IT!', '神回'];
+        for (let i = 0; i < 18; i++) {
+          const el = document.createElement('div');
+          el.className = 'burst-sticker font-comic text-lg text-ink bg-ramen border-2 border-ink rounded-lg px-1.5 py-0.5 shadow-[2px_2px_0px_#181818]';
+          el.textContent = stickers[Math.floor(Math.random() * stickers.length)];
+          const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+          const dist = 65 + Math.random() * 130;
+          el.style.left = `${cx}px`; el.style.top = `${cy}px`;
+          el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1150);
+        }
+        showToast('NARUTO ON TOP! DATTEBAYO! 🍥');
+      });
+
+      // Backup & Reset
+      document.getElementById('export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `konoha-scrapbook-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Scrapbook JSON exported!');
+      });
+
+      document.getElementById('import-input').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(JSON.parse(ev.target.result)));
+            state = loadState();
+            renderAll();
+            showToast('Scrapbook restored!');
+          } catch (err) {
+            showToast('Invalid JSON file.');
+          }
+        };
+        r.readAsText(f);
+        e.target.value = '';
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('reset-open-btn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden'); resetModal.classList.add('flex');
+      });
+      document.getElementById('reset-cancel-btn').addEventListener('click', () => {
+        resetModal.classList.add('hidden'); resetModal.classList.remove('flex');
+      });
+      document.getElementById('reset-confirm-btn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState();
+        saveState();
+        resetModal.classList.add('hidden'); resetModal.classList.remove('flex');
+        renderAll();
+        showToast('Scrapbook reset.');
+      });
+
+      // ===================================================================
+      // 10. INIT
+      // ===================================================================
+      function renderAll() {
+        renderHeaderAndNav();
+        if (state.tab === 'og' || state.tab === 'shippuden') {
+          renderHeroAndFilters();
+          renderArcs();
+          renderEpisodeList();
+        } else if (state.tab === 'passport') {
+          renderPassport();
+        }
+        renderOST();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
